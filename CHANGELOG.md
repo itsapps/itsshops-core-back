@@ -4,7 +4,7 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
-## 8.0.0 (unreleased)
+## 8.0.0
 
 Pair with core-front 7.0.0 (automatic discounts shown on products, compare-at price removed,
 date-only discount periods).
