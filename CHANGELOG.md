@@ -18,6 +18,10 @@ date-only discount periods).
   (core-front `SHOP_TIMEZONE`, default Europe/Vienna). Start and end on the same day is allowed
   now (validation key `validToAfterFrom` → `validToNotBeforeFrom`). The list badge
   (scheduled / expired) compares the browser's local day.
+- **A copied discount starts at 0 redemptions:** duplicating a discount in the Studio copied its
+  "Bisherige Einlösungen" (read-only), so the copy counted the original's redemptions against
+  its own maximum. An already copied discount keeps its wrong count — patch `redemptionCount` to
+  0 through the API (the field is read-only in the Studio).
 - **Upgrading — rollout order:** (1) frontend on core-front 7 deployed (reads both date forms) →
   (2) `npx itsshops sanity -e <env> migrate-pricing` on the dataset (datetimes → shop days, unsets
   every `compareAtPrice` / `hasCompareAtPrice`) → (3) backend on core-back 8 deployed. A dataset

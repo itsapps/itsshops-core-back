@@ -278,6 +278,11 @@ React; tests `tests/vinofactImage.test.ts`):
     delete. (Sanity's strong `parent` reference blocks it anyway — the guard gives a clear message.)
   - `orderWithdrawal`: delete is disallowed in the schema (a matched withdrawal is a legal record)
     and re-added (non-dev) as a guarded delete that only allows `status == "unmatched"`.
+  - `discount` → Sanity's duplicate wrapped by `duplicateWithMap`
+    (`components/actions/DuplicateWithMap.tsx`, passes the built-in action's `mapDocument` prop,
+    keeps `action: 'duplicate'`): the copy gets `redemptionCount: 0` (read-only, else a copy
+    starts with the original's redemptions against `maxRedemptions`). Reuse it for any other type
+    whose copy must drop a field.
 - **An action that hides itself where it doesn't apply must stay while its own dialog is open**
   (the withdrawal actions + "Widerruf erfassen": `if (!opened && !applies) return null`, the
   dialog gets the document as it was on open). Its own save makes it inapplicable; returning

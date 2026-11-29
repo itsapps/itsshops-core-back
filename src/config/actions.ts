@@ -3,6 +3,7 @@ import {
   createCustomDocumentAction,
   type CustomDocumentAction,
 } from '../components/actions/CustomDocumentAction'
+import { duplicateWithMap } from '../components/actions/DuplicateWithMap'
 import { OrderDocumentAction } from '../components/actions/OrderActions'
 import { OrderMailDocumentAction } from '../components/actions/OrderMailAction'
 import {
@@ -82,6 +83,14 @@ export function actionResolver(
             status === 'unmatched' ? true : 'actions.orderWithdrawal.deleteOnlyUnmatched',
         }),
       )
+    }
+  }
+  // discount: a copy starts with no redemptions (the counter is read-only, written by core-front's
+  // payment webhook — a copied count would limit `maxRedemptions` from the start).
+  if (context.schemaType === 'discount') {
+    const i = actions.findIndex((a) => a.action === 'duplicate')
+    if (i >= 0) {
+      actions[i] = duplicateWithMap(actions[i], (copy) => ({ ...copy, redemptionCount: 0 }))
     }
   }
   if (isEnabledSchema(context.schemaType, 'product', 'shop')) {
