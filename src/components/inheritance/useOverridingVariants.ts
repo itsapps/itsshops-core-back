@@ -16,7 +16,7 @@ export type OverrideRow = VariantRowForOverride & {
 
 const VARIANTS_QUERY = `*[_type == "productVariant" && product._ref == $id && !(_id in path("versions.**"))]
   | order(${VARIANT_ORDER}){
-    _id, kind, title, price, compareAtPrice, weight, description, specifications, image,
+    _id, kind, title, price, weight, description, specifications, image,
     taxCategory, categories, manufacturers,
     "wineVolume": wine.volume, "wineVintage": wine.vintage, "optionTitles": options[]->title
   }`

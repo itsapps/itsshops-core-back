@@ -9,7 +9,6 @@ export interface ProductSelectorCriteria {
   manufacturers?: { _ref: string }[]
   products?: { _ref: string }[]
   variants?: { _ref: string }[]
-  hasCompareAtPrice?: boolean
 }
 
 export interface ProductSelectorValue {
@@ -53,7 +52,6 @@ const criteriaFields = (ctx: FieldContext): FieldDefinition[] => {
     ...(isOn('shop.manufacturer') ? [refArray('manufacturers', 'manufacturer')] : []),
     refArray('products', 'product'),
     refArray('variants', 'productVariant', 'status != "archived"'),
-    f('hasCompareAtPrice', 'boolean'),
   ]
 }
 
@@ -82,7 +80,6 @@ export const describeCriteria = (
     const list = criteria[key] as unknown[] | undefined
     if (list?.length) parts.push(t(key, `${list.length} ${fallback}`, { count: list.length }))
   }
-  if (criteria.hasCompareAtPrice) parts.push(t('hasCompareAtPrice', 'with compare-at price'))
   return parts.join(' · ')
 }
 
@@ -116,7 +113,6 @@ export const productSelectorCriteria: ITSSchemaDefinition = {
         manufacturers: 'manufacturers',
         products: 'products',
         variants: 'variants',
-        hasCompareAtPrice: 'hasCompareAtPrice',
       },
       prepare: (value) => ({
         title: describeCriteria(ctx, value as ProductSelectorCriteria),

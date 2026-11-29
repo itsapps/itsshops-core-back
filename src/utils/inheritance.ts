@@ -22,11 +22,6 @@ export interface InheritSpec {
   format: InheritFormat
   /** Product field it inherits from; default: the field's own name. */
   field?: string
-  /**
-   * Compare-at price (core-front O1): a variant with its own price inherits no compare-at price,
-   * so on the product side a variant with an own price **or** own compare-at counts as overriding.
-   */
-  compareAt?: boolean
   /** Only variants of these kinds have the field (weight: physical). */
   onlyKinds?: readonly string[]
   /** Variants of these kinds don't have the field (tax: bundle). */
@@ -134,14 +129,11 @@ export type VariantHintInput = {
   draft: InheritedProductValues | null
   /** Shop default tax category (`{ title, code }`) — tax only. */
   shopDefaultTax?: unknown
-  /** The variant has an own price (compare-at only). */
-  variantHasOwnPrice?: boolean
 }
 
 /**
  * The sentence after the variant field's static description: what the variant uses now.
- * - empty: "Vom Produkt: 14,90 €" / "Vom Shop-Standard: …" / "Produkt hat keinen Wert." /
- *   compare-at with own price: "Kein Streichpreis (eigener Preis gesetzt)."
+ * - empty: "Vom Produkt: 14,90 €" / "Vom Shop-Standard: …" / "Produkt hat keinen Wert."
  * - set: "Eigener Wert — Produkt: 14,90 €. Feld leeren, um den Produktwert zu verwenden."
  * - plus "(Entwurf am Produkt: …)" when the product's draft has a different value.
  */
@@ -162,8 +154,6 @@ export function variantHint(input: VariantHintInput, deps: InheritDeps): string 
           value: productText,
         })
       : t('inheritance.variant.ownProductEmpty', 'Own value — the product has none.')
-  } else if (spec.compareAt && input.variantHasOwnPrice) {
-    sentence = t('inheritance.variant.noCompareAt', 'No compare-at price (own price set).')
   } else if (productText) {
     sentence = t('inheritance.variant.fromProduct', `From the product: ${productText}`, {
       value: productText,
@@ -207,7 +197,6 @@ export function overridesProduct(
   field: string,
   row: VariantRowForOverride,
 ): boolean {
-  if (spec.compareAt) return isSet('number', row.price) || isSet('number', row[field])
   return isSet(spec.kind, row[field])
 }
 
@@ -226,7 +215,6 @@ export const INHERIT_SPECS = {
   description: { kind: 'i18n', format: 'text' },
   specifications: { kind: 'array', format: 'specifications' },
   price: { kind: 'number', format: 'currency' },
-  compareAtPrice: { kind: 'number', format: 'currency', compareAt: true },
   taxCategory: { kind: 'reference', format: 'tax', exceptKinds: ['bundle'] },
   categories: { kind: 'array', format: 'titles' },
   manufacturers: { kind: 'array', format: 'titles' },

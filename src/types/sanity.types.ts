@@ -1425,7 +1425,6 @@ export type ProductSelectorCriteria = {
       _key: string
     } & ProductVariantReference
   >
-  hasCompareAtPrice?: boolean
 }
 
 export type PostReference = {
@@ -1742,7 +1741,6 @@ export type ProductVariant = {
   >
   taxCategory?: TaxCategoryReference
   price?: number
-  compareAtPrice?: number
   image?: LocaleAltImage
   seo?: Seo
   stock?: number
@@ -1777,7 +1775,6 @@ export type Product = {
   >
   taxCategory?: TaxCategoryReference
   price?: number
-  compareAtPrice?: number
   image?: LocaleAltImage
   seo?: Seo
 }

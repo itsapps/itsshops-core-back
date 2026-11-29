@@ -84,14 +84,14 @@ per locale (a missing language falls back to the product's text in that language
 takes precedence over the VinoFact description.
 
 **Variant → product inheritance:** an empty variant field means "use the product's value". The
-rules (incl. categories/manufacturers *replace*, compare-at price only without own price) live in
+rules (incl. categories/manufacturers *replace*) live in
 core-front `data-layer.md` → "Variant → product fallbacks" — the reference. Every inheritable field
 carries a static description saying so: `productVariant.fields.<name>.description` ("Leer = vom
 Produkt.") and `product.fields.<name>.description` ("Gilt für alle Varianten, die keinen eigenen
-Wert haben."), for `title`, `description`, `specifications`, `price`, `compareAtPrice`,
-`taxCategory`, `categories`, `manufacturers`, `weight`, `image`, `seo`. Keep them in step with the
-core-front table. A compare-at price not above the price warns (variant: own price, else the
-published product's; product: its own price) — the shop doesn't show it.
+Wert haben."), for `title`, `description`, `specifications`, `price`, `taxCategory`,
+`categories`, `manufacturers`, `weight`, `image`, `seo`. Keep them in step with the core-front
+table. There is no compare-at price (removed in 8.0.0): a struck-through price in the shop only
+ever comes from a discount (core-front ADR `decisions/no-compare-at-price.md`).
 
 **Settings validation (feature-conditional):** `settings` / `shopSettings` fields the frontend
 depends on are required only when the feature that uses them is on (the rule is chosen at build
@@ -147,12 +147,13 @@ true, `returnedOffered` false, withdrawal guide `refund`/`notCollected`. The ord
 `order` | `shipping`, `valueType` `percent` | `fixed` | `free` (shipping only), `value` (percent,
 or cents for `fixed` — entered in euros via `DiscountValueInput`), `appliesTo`
 (`productSelector`), `ignoreShopExclusions`, `appliesToPickup`, `minSubtotal` + `minSubtotalBasis`,
-`minQuantity`, validity dates, `maxRedemptions`, `maxPerEmail` (codes only), `combinesWith`,
+`minQuantity`, `validFrom` / `validTo` (`date` since 8.0.0 — whole days in the shop time zone,
+same day allowed; the list badge compares the browser's local day), `maxRedemptions`, `maxPerEmail` (codes only), `combinesWith`,
 read-only `redemptionCount` (core-front's payment webhook increments it). Codes unique
 case-insensitively; warnings (not errors) for 100 % and for an automatic discount without any
 condition. `productSelector`
 (`objects/productSelector.ts`): `include` / `exclude` criteria (kinds, categories, manufacturers,
-products, variants, has compare-at price; weak refs; category/manufacturer criteria warn when their
+products, variants; weak refs; category/manufacturer criteria warn when their
 feature is off). `shopSettings.discountExclusions` (group "Rabatte"): never discounted by items/order
 discounts. Order snapshot (core-front writes it, read-only): `appliedDiscounts[]`
 (`appliedDiscount`), `orderItem.discount` / `orderItemBundleItem.discount` (gross cents, whole line),

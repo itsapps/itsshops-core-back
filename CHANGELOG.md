@@ -4,6 +4,28 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## 8.0.0 (unreleased)
+
+Pair with core-front 7.0.0 (automatic discounts shown on products, compare-at price removed,
+date-only discount periods).
+
+- **Removed: the compare-at price** — the `compareAtPrice` field on `product` / `productVariant`
+  (with its "not higher than the price" warnings and inheritance hints) and the selector criterion
+  `hasCompareAtPrice` ("has compare-at price") on `productSelectorCriteria`. A struck-through price
+  in the shop now only ever comes from a discount.
+- **Discount periods are whole days:** `discount.validFrom` / `validTo` are `date` fields (was
+  `datetime`) — valid from the start day 00:00 to the end day 23:59 in the shop's time zone
+  (core-front `SHOP_TIMEZONE`, default Europe/Vienna). Start and end on the same day is allowed
+  now (validation key `validToAfterFrom` → `validToNotBeforeFrom`). The list badge
+  (scheduled / expired) compares the browser's local day.
+- **Upgrading — rollout order:** (1) frontend on core-front 7 deployed (reads both date forms) →
+  (2) `npx itsshops sanity -e <env> migrate-pricing` on the dataset (datetimes → shop days, unsets
+  every `compareAtPrice` / `hasCompareAtPrice`) → (3) backend on core-back 8 deployed. A dataset
+  that still needs `migrate-discounts` runs that first. A shop that overrides the removed
+  translation keys (`*.compareAtPrice`, `*.compareAtNotHigher`, `hasCompareAtPrice`,
+  `inheritance.variant.noCompareAt`, `validToAfterFrom`) drops them; a schema extension reading
+  `compareAtPrice` drops it.
+
 ## 7.2.0
 
 - **Removed: the legacy order fields** `appliedCoupons` (object type `appliedCoupon`) and the

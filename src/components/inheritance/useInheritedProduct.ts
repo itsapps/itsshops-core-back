@@ -18,7 +18,7 @@ type Row = InheritedProductValues & { _id: string }
 
 // Shapes for `formatInherited`: references come back as `{ _ref, title }` so `isSet` still works.
 const PRODUCT_QUERY = `*[_id in [$id, "drafts." + $id]]{
-  _id, price, compareAtPrice, weight, title, description, specifications, image,
+  _id, price, weight, title, description, specifications, image,
   "taxCategory": taxCategory->{ "_ref": _id, title, "code": code.current },
   "categories": categories[]->{ "_ref": _id, title },
   "manufacturers": manufacturers[]->{ "_ref": _id, "title": name }

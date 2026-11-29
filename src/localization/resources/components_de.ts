@@ -690,7 +690,6 @@ export default {
       fromProduct: 'Vom Produkt: {{value}}',
       fromShopDefault: 'Vom Shop-Standard: {{value}}',
       productEmpty: 'Produkt hat keinen Wert.',
-      noCompareAt: 'Kein Streichpreis (eigener Preis gesetzt).',
       own: 'Eigener Wert — Produkt: {{value}}. Feld leeren, um den Produktwert zu verwenden.',
       ownProductEmpty: 'Eigener Wert — das Produkt hat keinen.',
       draftDiffers: '(Entwurf am Produkt: {{value}})',

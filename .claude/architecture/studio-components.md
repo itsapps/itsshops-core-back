@@ -319,8 +319,7 @@ product fallbacks"). Both forms say so live, on top of the static descriptions i
   their language input; seen 2026-11-27).
 - **Variant form — `InheritedField`** (`builders.inherited`): appends one sentence to the field's
   description: "Vom Produkt: 14,90 €" / "Vom Shop-Standard: …" (tax) / "Produkt hat keinen Wert." /
-  "Kein Streichpreis (eigener Preis gesetzt)." (compare-at while the variant has an own price,
-  O1) / "Eigener Wert — Produkt: … Feld leeren, um den Produktwert zu verwenden.", plus
+  "Eigener Wert — Produkt: … Feld leeren, um den Produktwert zu verwenden.", plus
   "(Entwurf am Produkt: …)" when the product's draft differs. It shows the **published** product
   (what the shop builds). Data: `useInheritedProduct()` — one `listenQuery` per product id
   (module `Map` + `shareReplay`, as `ProductPreview`), references dereferenced to `{ _ref, title }`;
@@ -329,9 +328,9 @@ product fallbacks"). Both forms say so live, on top of the static descriptions i
 - **Product form — `OverriddenByVariants`** (`builders.inheritedBy`): "Eigener Wert in 2 von 5
   Varianten." in the description + a `<ul>` of `IntentLink`s to those variants below the input
   (label: own title — `variantDetails`, else "Variante n"; a draft row gets " (Entwurf)" — drafts
-  are collapsed, the draft wins). Nothing when no variant overrides. Compare-at: a variant with an
-  own price **or** own compare-at counts. The total counts only variants that have the field
-  (`onlyKinds` / `exceptKinds`: weight → physical, tax → not bundles). Data:
+  are collapsed, the draft wins). Nothing when no variant overrides. The total counts only
+  variants that have the field (`onlyKinds` / `exceptKinds`: weight → physical, tax → not
+  bundles). Data:
   `useOverridingVariants(productId)`, one listener per product.
 - **No "reset to product value" button** (owner, 2026-11-27): editors clear the field. If asked
   for, it fits in `InheritedField` (`props.inputProps.onChange(unset())`).

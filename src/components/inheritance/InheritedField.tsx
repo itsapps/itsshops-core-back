@@ -1,8 +1,8 @@
 import { type ReactElement } from 'react'
-import { type FieldProps, useFormValue } from 'sanity'
+import { type FieldProps } from 'sanity'
 
 import { useITSContext } from '../../context/ITSCoreProvider'
-import { type InheritSpec, isSet, variantHint } from '../../utils/inheritance'
+import { type InheritSpec, variantHint } from '../../utils/inheritance'
 import { useInheritedProduct } from './useInheritedProduct'
 
 /**
@@ -16,7 +16,6 @@ import { useInheritedProduct } from './useInheritedProduct'
 export function InheritedField(props: FieldProps & { spec: InheritSpec }): ReactElement {
   const { localizer, format, componentT } = useITSContext()
   const product = useInheritedProduct()
-  const ownPrice = useFormValue(['price'])
   const { spec, ...fieldProps } = props
 
   if (!product) return props.renderDefault(fieldProps)
@@ -30,7 +29,6 @@ export function InheritedField(props: FieldProps & { spec: InheritSpec }): React
       published: product.published,
       draft: product.draft,
       shopDefaultTax: product.shopDefaultTax,
-      variantHasOwnPrice: isSet('number', ownPrice),
     },
     { localizer, format, t: componentT.default },
   )

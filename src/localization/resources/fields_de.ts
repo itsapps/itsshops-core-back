@@ -232,9 +232,6 @@ export default {
       description:
         'Erhalte eine Benachrichtigung, wenn der Lagerbestand des Produktes unter diesem Limit liegt.',
     },
-    compareAtPrice: {
-      title: 'Vergleichspreis',
-    },
     price: {
       title: 'Preis',
     },
@@ -355,10 +352,6 @@ export default {
         description:
           'Gilt für alle Varianten, die keinen eigenen Wert haben. Leer = Shop-Standard.',
       },
-      compareAtPrice: {
-        description:
-          'Streichpreis. Gilt für alle Varianten, die keinen eigenen Preis und keinen eigenen Streichpreis haben. Wird nur angezeigt, wenn er höher als der Preis ist.',
-      },
       price: {
         description: 'Gilt für alle Varianten, die keinen eigenen Wert haben.',
       },
@@ -408,8 +401,6 @@ export default {
       },
     },
     validation: {
-      compareAtNotHigher:
-        'Der Streichpreis ist nicht höher als der Preis und wird im Shop nicht angezeigt.',
       variantsWithoutPrice_one: '{{count}} aktive Variante hat keinen eigenen Preis.',
       variantsWithoutPrice_other: '{{count}} aktive Varianten haben keinen eigenen Preis.',
     },
@@ -433,10 +424,6 @@ export default {
       },
       taxCategory: {
         description: 'Leer = vom Produkt, sonst Shop-Standard.',
-      },
-      compareAtPrice: {
-        description:
-          'Streichpreis. Leer = vom Produkt, aber nur wenn die Variante keinen eigenen Preis hat. Wird nur angezeigt, wenn er höher als der Preis ist.',
       },
       price: {
         description: 'Leer = vom Produkt.',
@@ -499,8 +486,6 @@ export default {
       bundleItems_other: '{{count}} Produkte',
     },
     validation: {
-      compareAtNotHigher:
-        'Der Streichpreis ist nicht höher als der Preis und wird im Shop nicht angezeigt.',
       priceRequired:
         'Eine aktive Variante braucht einen Preis – einen eigenen oder den des Produkts.',
       usedInActiveBundles_one:
@@ -1801,11 +1786,11 @@ export default {
       },
       validFrom: {
         title: 'Gültig ab',
-        description: 'Leer = ab sofort.',
+        description: 'Ganzer Tag in der Shop-Zeitzone, ab 00:00. Leer = ab sofort.',
       },
       validTo: {
         title: 'Gültig bis',
-        description: 'Leer = ohne Ablauf.',
+        description: 'Ganzer Tag in der Shop-Zeitzone, bis 23:59. Leer = ohne Ablauf.',
       },
       maxRedemptions: {
         title: 'Maximale Einlösungen',
@@ -1848,7 +1833,7 @@ export default {
       fixedCents: 'Fixer Betrag in ganzen Cent',
       shippingOnlyFree: 'Versandrabatte können nur „Gratis“ sein',
       freeOnlyShipping: '„Gratis“ gibt es nur für Versandrabatte',
-      validToAfterFrom: '"Gültig bis" muss nach "Gültig ab" liegen',
+      validToNotBeforeFrom: '"Gültig bis" darf nicht vor "Gültig ab" liegen',
       maxPerEmailCodeOnly: 'Nur für Codes möglich',
       categoryCriterionOff: 'Kriterium Kategorie ist deaktiviert und wird trotzdem ausgewertet',
       manufacturerCriterionOff:
@@ -1910,10 +1895,6 @@ export default {
         title: 'Varianten',
         description: 'Nur einzelne Varianten, z. B. ein Jahrgang oder eine Flaschengröße.',
       },
-      hasCompareAtPrice: {
-        title: 'Hat Streichpreis',
-        description: 'Varianten, deren Vergleichspreis höher als der Preis ist.',
-      },
     },
     preview: {
       kinds: 'Typ',
@@ -1925,7 +1906,6 @@ export default {
       products_other: '{{count}} Produkte',
       variants_one: '{{count}} Variante',
       variants_other: '{{count}} Varianten',
-      hasCompareAtPrice: 'mit Streichpreis',
     },
   },
   appliedDiscount: {

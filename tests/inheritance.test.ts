@@ -146,21 +146,6 @@ describe('variantHint', () => {
       'Own value — the product has none.',
     )
   })
-  it('compare-at: own price → no inherited compare-at (O1)', () => {
-    const input = {
-      spec: INHERIT_SPECS.compareAtPrice,
-      field: 'compareAtPrice',
-      own: undefined,
-      published: { compareAtPrice: 1990 },
-      draft: null,
-    }
-    expect(variantHint({ ...input, variantHasOwnPrice: true }, deps)).toBe(
-      'No compare-at price (own price set).',
-    )
-    expect(variantHint({ ...input, variantHasOwnPrice: false }, deps)).toMatch(
-      /^From the product: 19,90/,
-    )
-  })
   it('tax: falls back to the shop default', () => {
     expect(
       variantHint(
@@ -219,12 +204,6 @@ describe('variantHint', () => {
 })
 
 describe('product side', () => {
-  it('compare-at: own price or own compare-at overrides', () => {
-    const spec = INHERIT_SPECS.compareAtPrice
-    expect(overridesProduct(spec, 'compareAtPrice', { _id: 'a', price: 100 })).toBe(true)
-    expect(overridesProduct(spec, 'compareAtPrice', { _id: 'a', compareAtPrice: 100 })).toBe(true)
-    expect(overridesProduct(spec, 'compareAtPrice', { _id: 'a' })).toBe(false)
-  })
   it('empty arrays and blank i18n do not override', () => {
     expect(
       overridesProduct(INHERIT_SPECS.categories, 'categories', { _id: 'a', categories: [] }),

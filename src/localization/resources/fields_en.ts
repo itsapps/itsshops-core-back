@@ -230,9 +230,6 @@ export default {
       description:
         'Receive a notification when the stock level of the product drops below this threshold.',
     },
-    compareAtPrice: {
-      title: 'Compare-at price',
-    },
     price: {
       title: 'Price',
     },
@@ -351,10 +348,6 @@ export default {
       taxCategory: {
         description: 'Applies to every variant without a value of its own. Empty = shop default.',
       },
-      compareAtPrice: {
-        description:
-          'Compare-at price. Applies to every variant without its own price and its own compare-at price. Shown only when it is higher than the price.',
-      },
       price: {
         description: 'Applies to every variant without a value of its own.',
       },
@@ -404,8 +397,6 @@ export default {
       },
     },
     validation: {
-      compareAtNotHigher:
-        "The compare-at price is not higher than the price and won't be shown in the shop.",
       variantsWithoutPrice_one: '{{count}} active variant has no price of its own.',
       variantsWithoutPrice_other: '{{count}} active variants have no price of their own.',
     },
@@ -429,10 +420,6 @@ export default {
       },
       taxCategory: {
         description: 'Empty = from the product, else the shop default.',
-      },
-      compareAtPrice: {
-        description:
-          'Compare-at price. Empty = from the product, but only if the variant has no price of its own. Shown only when it is higher than the price.',
       },
       price: {
         description: 'Empty = from the product.',
@@ -495,8 +482,6 @@ export default {
       bundleItems_other: '{{count}} products',
     },
     validation: {
-      compareAtNotHigher:
-        "The compare-at price is not higher than the price and won't be shown in the shop.",
       priceRequired: "An active variant needs a price — its own or the product's.",
       usedInActiveBundles_one:
         'Part of an active bundle: {{names}}. It shows as sold out in the shop until it is changed.',
@@ -1781,11 +1766,11 @@ export default {
       },
       validFrom: {
         title: 'Valid from',
-        description: 'Empty = from now on.',
+        description: 'Whole day in the shop time zone, from 00:00. Empty = from now on.',
       },
       validTo: {
         title: 'Valid until',
-        description: 'Empty = no end date.',
+        description: 'Whole day in the shop time zone, until 23:59. Empty = no end date.',
       },
       maxRedemptions: {
         title: 'Max redemptions',
@@ -1826,7 +1811,7 @@ export default {
       fixedCents: 'Fixed amounts are whole cents',
       shippingOnlyFree: 'Shipping discounts can only be "free"',
       freeOnlyShipping: '"Free" is only for shipping discounts',
-      validToAfterFrom: '"Valid until" must be after "valid from"',
+      validToNotBeforeFrom: '"Valid until" must not be before "valid from"',
       maxPerEmailCodeOnly: 'Only possible for codes',
       categoryCriterionOff: 'Category criterion is disabled but still evaluated',
       manufacturerCriterionOff: 'Manufacturer criterion is disabled but still evaluated',
@@ -1887,10 +1872,6 @@ export default {
         title: 'Variants',
         description: 'Single variants only, e.g. one vintage or one bottle size.',
       },
-      hasCompareAtPrice: {
-        title: 'Has compare-at price',
-        description: 'Variants whose compare-at price is higher than the price.',
-      },
     },
     preview: {
       kinds: 'Kind',
@@ -1902,7 +1883,6 @@ export default {
       products_other: '{{count}} products',
       variants_one: '{{count}} variant',
       variants_other: '{{count}} variants',
-      hasCompareAtPrice: 'with compare-at price',
     },
   },
   appliedDiscount: {

@@ -67,7 +67,7 @@ export const discount: ITSDocumentDefinition = {
                   (['kinds', 'categories', 'manufacturers', 'products', 'variants'] as const).some(
                     (key) => (include[key]?.length ?? 0) > 0,
                   )
-                return narrowed || include?.hasCompareAtPrice || doc.minSubtotal || doc.minQuantity
+                return narrowed || doc.minSubtotal || doc.minQuantity
                   ? true
                   : vt(
                       'automaticEveryOrder',
@@ -200,15 +200,17 @@ export const discount: ITSDocumentDefinition = {
             hidden: ({ parent }) => !(parent as DiscountParent)?.minSubtotal,
           }),
           f('minQuantity', 'number', { validation: (Rule) => Rule.integer().positive() }),
-          f('validFrom', 'datetime', { options: ctx.format.dateFormat('datetime') }),
-          f('validTo', 'datetime', {
-            options: ctx.format.dateFormat('datetime'),
+          // Whole days in the shop's time zone (core-front `toShopDay`): from the start day 00:00 to
+          // the end day 23:59. `YYYY-MM-DD` strings compare like dates; the same day is allowed.
+          f('validFrom', 'date', { options: ctx.format.dateFormat('date') }),
+          f('validTo', 'date', {
+            options: ctx.format.dateFormat('date'),
             validation: (Rule) =>
               Rule.custom((value, context) => {
                 const parent = context.parent as { validFrom?: string } | undefined
                 if (typeof value !== 'string' || !parent?.validFrom) return true
-                return new Date(value) <= new Date(parent.validFrom)
-                  ? vt('validToAfterFrom', 'validTo must be after validFrom')
+                return value < parent.validFrom
+                  ? vt('validToNotBeforeFrom', 'validTo must not be before validFrom')
                   : true
               }),
           }),
@@ -274,14 +276,15 @@ export const discount: ITSDocumentDefinition = {
             validFrom?: string
             validTo?: string
           }
-          const now = new Date()
+          // The browser's local day as `YYYY-MM-DD` (sv-SE formats that way) — the Studio has no
+          // shop time zone, fine for a list badge.
+          const today = new Date().toLocaleDateString('sv-SE')
           const pt = (key: string, fallback: string) =>
             t.default(`discount.preview.${key}`, fallback)
           let badge: string
           if (!d.enabled) badge = pt('badge.disabled', 'Disabled')
-          else if (d.validTo && new Date(d.validTo) < now) badge = pt('badge.expired', 'Expired')
-          else if (d.validFrom && new Date(d.validFrom) > now)
-            badge = pt('badge.scheduled', 'Scheduled')
+          else if (d.validTo && d.validTo < today) badge = pt('badge.expired', 'Expired')
+          else if (d.validFrom && d.validFrom > today) badge = pt('badge.scheduled', 'Scheduled')
           else if (
             typeof d.maxRedemptions === 'number' &&
             (d.redemptionCount ?? 0) >= d.maxRedemptions
