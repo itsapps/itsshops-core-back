@@ -9,6 +9,7 @@ import {
 } from '../../components/products/productManager/ProductCreator.types'
 import { ProductKind } from '../../types'
 import { parseStock } from '../../utils/productManager'
+import { vintageFromVinofact } from '../../utils/vintage'
 import { docUid, uid } from '../../utils/utils'
 
 /** Cartesian product of arrays */
@@ -94,13 +95,18 @@ function baseVariant(productId: string, kind: ProductKind, options: BaseVariantO
     ...(stockValue !== undefined && { stock: stockValue }),
   }
 }
-/** Returns the created variant's id (published), or `undefined` when the row is incomplete. */
+/**
+ * Returns the created variant's id (published), or `undefined` when the row is incomplete.
+ * `showNonVintage` is the published `shopSettings.showNonVintage` (see `utils/vintage.ts`).
+ */
 export function addWineVariantToTx(
   tx: Transaction,
   productId: string,
   row: WineRow,
+  { showNonVintage }: { showNonVintage: boolean },
 ): string | undefined {
   if (!row.wine || !row.volume) return undefined
+  const vintage = vintageFromVinofact(row.wine, { showNonVintage })
 
   const variant = baseVariant(productId, 'wine', {
     titles: row.titles,
@@ -115,7 +121,7 @@ export function addWineVariantToTx(
     wine: {
       _type: 'wine',
       vinofactWineId: row.wine.id,
-      ...(row.wine.year && { vintage: row.wine.year }),
+      ...(vintage && { vintage }),
       volume: parseInt(row.volume, 10),
     },
   })

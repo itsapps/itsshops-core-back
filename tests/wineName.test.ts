@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import { mergeDrafts, productsWithTitle, wineProductsLike } from '../src/utils/existingProducts'
 import {
+  compareVintageDesc,
+  compareWineTitleVintage,
+  endsWithNonVintage,
   gridVolumes,
   gridWines,
   matchingWines,
   normalizeTitle,
+  nonVintageConflicts,
   normalizeWineName,
   stripYear,
   visibleGridWines,
@@ -48,6 +52,57 @@ describe('grid rows', () => {
   it('columns: used volumes + 750 + added, unique, ascending', () => {
     expect(gridVolumes([1500, 375, 750], [3000])).toEqual([375, 750, 1500, 3000])
     expect(gridVolumes([], [])).toEqual([750])
+  })
+})
+
+describe('non-vintage wines', () => {
+  const nv = (id: string, title: string, year: string | null = '2022') => ({
+    id,
+    title,
+    year,
+    nonVintage: true,
+  })
+  it('sorts years desc, then N.V. (leftover year ignored), then no year', () => {
+    const rows = [
+      wine('none', 'Sekt', null),
+      nv('nv', 'Sekt N.V.'),
+      wine('y21', 'Sekt 2021', '2021'),
+      wine('y23', 'Sekt 2023', '2023'),
+    ]
+    expect([...rows].sort(compareVintageDesc).map((w) => w.id)).toEqual([
+      'y23',
+      'y21',
+      'nv',
+      'none',
+    ])
+  })
+  it('picker order: title, then vintage', () => {
+    const rows = [nv('nv', 'Brut'), wine('b', 'Brut', '2020'), wine('a', 'Alpha', null)]
+    expect([...rows].sort(compareWineTitleVintage).map((w) => w.id)).toEqual(['a', 'b', 'nv'])
+  })
+  it('recognizes names that already say N.V.', () => {
+    expect(endsWithNonVintage('Brut Rosé NV')).toBe(true)
+    expect(endsWithNonVintage('Brut Rosé n.v.')).toBe(true)
+    expect(endsWithNonVintage('Brut Rosé N.V. ')).toBe(true)
+    expect(endsWithNonVintage('Brut Rosé')).toBe(false)
+    expect(endsWithNonVintage('Ried Envy')).toBe(false)
+  })
+  it('finds N.V. pairs with the same volume (existing + ticked), each once', () => {
+    const winesById = new Map([
+      ['old', { nonVintage: true }],
+      ['new', { nonVintage: true }],
+      ['other', { nonVintage: true }],
+      ['y', { nonVintage: false }],
+    ])
+    expect(nonVintageConflicts(['new:750'], ['old:750', 'old:1500', 'y:750'], winesById)).toEqual([
+      { wineId: 'new', otherWineId: 'old', volume: 750 },
+    ])
+    expect(nonVintageConflicts(['new:750', 'other:750', 'y:750'], [], winesById)).toEqual([
+      { wineId: 'new', otherWineId: 'other', volume: 750 },
+    ])
+    // A ticked cell that is an existing key itself, a year wine, another volume: none
+    expect(nonVintageConflicts(['old:750', 'y:1500'], ['old:750'], winesById)).toEqual([])
+    expect(nonVintageConflicts(['new:1500'], ['old:750'], winesById)).toEqual([])
   })
 })
 

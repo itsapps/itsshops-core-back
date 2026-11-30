@@ -4,6 +4,25 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## Unreleased
+
+- **Non-vintage (N.V.) wines from VinoFact:** VinoFact's `nonVintage` flag (vino-facts 2.31.66) is
+  read with the wines. New `shopSettings.showNonVintage` (group "Vinofact", only with
+  `shop.vinofact`, default off): on, picking a non-vintage wine writes `"N.V."` into
+  `wine.vintage`; off, the vintage stays empty. VinoFact's leftover year (default 2022) is never
+  used for an N.V. wine. The Studio shows "N.V." in the wine pickers, the Product Manager grid and
+  the wine preview (was "N/V" for a missing year; now `—`), and sorts N.V. after the years (also
+  the product's variant list and preview image).
+- **`wine.vintage` is read-only for VinoFact wines** (with `shop.vinofact`, when a VinoFact wine is
+  picked). Correct a vintage in VinoFact, then re-pick the wine or run core-front's
+  `itsshops sanity vinofact-vintages`.
+- **Hint for two N.V. wines with the same bottle size on one product** (Product Manager, add
+  variants, variant document): they can't be told apart in the shop — switch the existing variant
+  to the new wine instead.
+- **Upgrading:** nothing to change. To label N.V. wines, turn on "Jahrgangslose Weine als ‚N.V.'
+  kennzeichnen" and publish the shop settings, then refresh existing variants with core-front's
+  `itsshops sanity vinofact-vintages` (needs core-front with that command).
+
 ## 8.1.1
 
 - **Variant references are labelled as variants:** the bundle item is "Bundle item" / "Paketinhalt"

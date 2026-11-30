@@ -109,6 +109,7 @@ export type ShopSettings = {
   withdrawalExceptions?: Array<string>
   defaultTaxCategory?: TaxCategoryReference
   stockThreshold?: number
+  showNonVintage?: boolean
   shopPage?: PageReference
   termsPage?: PageReference
   withdrawalPolicyPage?: PageReference

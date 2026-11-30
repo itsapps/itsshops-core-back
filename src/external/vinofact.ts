@@ -134,6 +134,7 @@ export const createVinofactClient = (
           slug
           title
           year
+          nonVintage
           editUrl
         }
       }

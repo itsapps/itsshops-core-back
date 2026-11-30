@@ -32,6 +32,18 @@ Order snapshot `fulfillmentPackagingLine`: `volumes[]` (group sizes), `packSize`
 `quantity`, `price`; old orders have `volume` instead (shown only when set; `OrderView` handles
 both).
 
+**Wine vintage (`wine.vintage`, string) + non-vintage wines:** without `shop.vinofact` the editor
+types it. With `shop.vinofact` it is `readOnly` while the object has a `vinofactWineId` (description
+says: correct it in VinoFact, then re-pick or run core-front's `itsshops sanity vinofact-vintages`)
+and is written only from VinoFact through `utils/vintage.ts` `vintageFromVinofact(wine,
+{ showNonVintage })`: VinoFact `nonVintage` → `"N.V."` with the switch on, unset with it off (it beats
+`year`, which VinoFact defaults to 2022); otherwise the `year`, or unset. The switch is
+`shopSettings.showNonVintage` (group `vinofact`, only with `shop.vinofact`, default off) — read from
+the **published** document. `"N.V."` is literal text, the same in every locale; core-front sorts it
+after the years. core-front keeps a copy of the rule (`src/shared/vintage.ts`). Studio GROQ sorts
+vintages with `utils/variantOrder.ts` `VINTAGE_ORDER` (`(wine.vintage == "N.V.") asc, wine.vintage
+desc` — the parentheses are required) so "N.V." doesn't come before the years ("N" > "2").
+
 **Product Studio-only fields:** `product.cmsTitle` (internal name: list preview title + search,
 never projected by core-front). `product` has explicit `orderings` (title / internal name via
 `title[0].value` — the sort path can't filter by `language`).

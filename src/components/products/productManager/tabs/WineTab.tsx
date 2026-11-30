@@ -11,9 +11,24 @@ import { useITSContext } from '../../../../context/ITSCoreProvider'
 import { VinofactWine } from '../../../../types'
 import { publishedId, wineProductsLike } from '../../../../utils/existingProducts'
 import { variantDetails } from '../../../../utils/variantLabel'
-import { gridVolumes, gridWines, stripYear, visibleGridWines } from '../../../../utils/wineName'
+import { vinofactVintageLabel } from '../../../../utils/vintage'
+import {
+  compareWineTitleVintage,
+  endsWithNonVintage,
+  gridVolumes,
+  gridWines,
+  nonVintageConflicts,
+  stripYear,
+  visibleGridWines,
+} from '../../../../utils/wineName'
 import { WinePreview } from '../../WinePreview'
-import { DuplicateLine, DuplicateNotice, srOnly, useExistingProducts } from '../duplicates'
+import {
+  DuplicateLine,
+  DuplicateNotice,
+  NonVintageNotice,
+  srOnly,
+  useExistingProducts,
+} from '../duplicates'
 import { AdvancedSection } from '../fields/AdvancedSection'
 import { SectionHeading } from '../fields/SectionHeading'
 import { I18nTitleInputs } from '../fields/I18nTitleField'
@@ -58,10 +73,16 @@ function volumeLabel(deps: LabelDeps, volume: number): string {
   return variantDetails(deps, { kind: 'wine', wineVolume: volume }) || String(volume)
 }
 
-/** "Ried Steinberg 2023" — the VinoFact name, with the vintage unless the name already ends with it. */
+/**
+ * "Ried Steinberg 2023" / "Brut Rosé N.V." — the VinoFact name, with the vintage unless the name
+ * already ends with a year or with "N.V."/"NV".
+ */
 function wineName(wine: VinofactWine): string {
-  if (!wine.year || stripYear(wine.title) !== wine.title) return wine.title
-  return `${wine.title} ${wine.year}`
+  const label = vinofactVintageLabel(wine)
+  if (!label || stripYear(wine.title) !== wine.title || endsWithNonVintage(wine.title)) {
+    return wine.title
+  }
+  return `${wine.title} ${label}`
 }
 
 /** "Ried Steinberg — 1,5 l • 2023" — submit reasons and the details list. */
@@ -72,7 +93,7 @@ function wineRowLabel(deps: LabelDeps, row: WineRow): string {
     variantDetails(deps, {
       kind: 'wine',
       wineVolume: Number(row.volume),
-      wineVintage: row.wine.year,
+      wineVintage: vinofactVintageLabel(row.wine),
     }),
   ]
     .filter(Boolean)
@@ -101,8 +122,8 @@ const renderWineOption = (option: WineOption) => (
 )
 
 const filterWineOption = (query: string, option: WineOption) => {
-  const { title, year } = option.payload
-  return `${title} ${year ?? ''}`.toLowerCase().includes(query.toLowerCase())
+  const label = vinofactVintageLabel(option.payload)
+  return `${option.payload.title} ${label ?? ''}`.toLowerCase().includes(query.toLowerCase())
 }
 
 const renderWineValue = (val: string, option?: WineOption): string => option?.payload.title ?? val
@@ -267,11 +288,7 @@ export function WineTab(props: WineTabProps): ReactElement {
 
     try {
       const data = await vinofactClient.getWines()
-      const sorted = [...data.wines].sort((a, b) => {
-        const titleComp = a.title.localeCompare(b.title)
-        return titleComp === 0 ? (Number(b.year) || 0) - (Number(a.year) || 0) : titleComp
-      })
-      setWines(sorted)
+      setWines([...data.wines].sort(compareWineTitleVintage))
     } catch (err: any) {
       toast.push({
         status: 'error',
@@ -451,6 +468,30 @@ export function WineTab(props: WineTabProps): ReactElement {
       ),
     [rowsInGrid, volumes, cells, existingKeys],
   )
+
+  /**
+   * Non-vintage wines sharing a volume on this product: a ticked cell vs. the product's variants
+   * (`existingWineKeys` — adding only) or two ticked cells. Hint only.
+   */
+  const nonVintageLines = useMemo(() => {
+    const winesById = new Map(wines.map((w) => [w.id, w]))
+    return nonVintageConflicts(
+      submittableRows.map((r) => r.id),
+      existingWineKeys ?? [],
+      winesById,
+    ).map((c) => {
+      const wine = winesById.get(c.wineId)
+      const other = winesById.get(c.otherWineId)
+      return {
+        key: `${c.wineId}|${c.otherWineId}:${c.volume}`,
+        text: componentT.default('vinofact.nonVintage.line', undefined, {
+          wine: wine ? wineName(wine) : c.wineId,
+          other: other ? wineName(other) : c.otherWineId,
+          volume: volumeLabel(labelDeps, c.volume),
+        }),
+      }
+    })
+  }, [wines, submittableRows, existingWineKeys, componentT, labelDeps])
 
   // ─── Grid operations ────────────────────────────────────────────────────────
 
@@ -749,7 +790,8 @@ export function WineTab(props: WineTabProps): ReactElement {
                 <tr key={w.id} style={{ borderTop: '1px solid var(--card-border-color)' }}>
                   <th scope="row" style={{ textAlign: 'start', padding: '0.25rem 0.5rem' }}>
                     <Text size={1} weight="regular">
-                      {stripYear(w.title)} <span style={{ opacity: 0.7 }}>{w.year ?? '—'}</span>
+                      {stripYear(w.title)}{' '}
+                      <span style={{ opacity: 0.7 }}>{vinofactVintageLabel(w) ?? '—'}</span>
                     </Text>
                   </th>
                   {volumes.map((v) => {
@@ -901,6 +943,7 @@ export function WineTab(props: WineTabProps): ReactElement {
               )}
               <DuplicateNotice lines={duplicateLines} />
               {grid}
+              <NonVintageNotice lines={nonVintageLines} />
             </Stack>
           ) : (
             firstPicker

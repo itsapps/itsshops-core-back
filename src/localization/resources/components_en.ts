@@ -201,6 +201,15 @@ export default {
       noImageDescription: 'VinoFact has no bottle image for this wine.',
       failed: 'Could not import the bottle image',
     },
+    nonVintage: {
+      title: "Can't be told apart in the shop",
+      announce: 'Note: two non-vintage wines with the same bottle size.',
+      line: '{{wine}} and {{other}} — {{volume}}: both without vintage (N.V.) at the same bottle size.',
+      hint: 'Switch the existing variant to the new wine instead of adding a second one.',
+      variantLine:
+        "Can't be told apart in the shop: {{volume}} already exists with another non-vintage wine ({{other}}). Switch the existing variant to the new wine:",
+      openVariant: 'Open the existing variant',
+    },
     bottleImages: {
       action: 'Import bottle images from VinoFact',
       running: 'Importing bottle images…',

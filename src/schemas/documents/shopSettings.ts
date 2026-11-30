@@ -8,6 +8,7 @@ import {
   TruckIcon,
   VatBreakdownIcon,
   WebsiteIcon,
+  WineIcon,
   OrderWithdrawalIcon,
 } from '../../assets/icons'
 import { ITSDocumentDefinition } from '../../types'
@@ -27,6 +28,7 @@ export const shopSettings: ITSDocumentDefinition = {
       shipping: TruckIcon,
       discounts: CouponIcon,
       stock: PackageIcon,
+      vinofact: WineIcon,
       tax: VatBreakdownIcon,
       orders: OrderIcon,
       billing: NoteIcon,
@@ -34,6 +36,7 @@ export const shopSettings: ITSDocumentDefinition = {
     }
 
     const stockEnabled = ctx.featureRegistry.isFeatureEnabled('shop.stock')
+    const vinofactEnabled = ctx.featureRegistry.isFeatureEnabled('shop.vinofact')
     // Free-shipping threshold before/after discount matters as soon as anything discounts the cart.
     const discountsEnabled =
       ctx.featureRegistry.isFeatureEnabled('shop.coupons') ||
@@ -52,6 +55,7 @@ export const shopSettings: ITSDocumentDefinition = {
       ...(discountGroupEnabled ? ['discounts'] : []),
       ...(checkoutEnabled ? ['returns', 'tax'] : []),
       ...(stockEnabled ? ['stock'] : []),
+      ...(vinofactEnabled ? ['vinofact'] : []),
       'displays',
     ]
     const groups = groupNames.map((name, index) => ({
@@ -112,6 +116,13 @@ export const shopSettings: ITSDocumentDefinition = {
         : {}),
       ...(stockEnabled
         ? { stock: [f('stockThreshold', 'number', { validation: (Rule) => Rule.positive() })] }
+        : {}),
+      ...(vinofactEnabled
+        ? {
+            // Read by the Studio when a VinoFact wine is picked (`utils/vintage.ts`) and by
+            // `itsshops sanity vinofact-vintages` — published value only.
+            vinofact: [f('showNonVintage', 'boolean', { initialValue: false })],
+          }
         : {}),
       tax: [
         // Without it, products lacking a tax category are charged 0 % VAT.

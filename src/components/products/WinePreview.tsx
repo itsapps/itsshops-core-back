@@ -3,6 +3,7 @@ import { ReactElement } from 'react'
 
 import { WineIcon } from '../../assets/icons'
 import { VinofactWine } from '../../types'
+import { vinofactVintageLabel } from '../../utils/vintage'
 
 export const WinePreview = ({ wine }: { wine: VinofactWine }): ReactElement => (
   <Flex align="center" gap={3}>
@@ -16,7 +17,7 @@ export const WinePreview = ({ wine }: { wine: VinofactWine }): ReactElement => (
       <Inline gap={2}>
         <Badge>
           <Flex align="center" gap={1}>
-            {wine.year || 'N/V'}
+            {vinofactVintageLabel(wine) ?? '—'}
           </Flex>
         </Badge>
         <Text size={1} muted>

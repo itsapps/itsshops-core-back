@@ -26,7 +26,14 @@ export const wine: ITSSchemaDefinition = {
             list: ctx.constants.volumeOptions,
           },
         }),
-        ctx.f('vintage', 'string'),
+        // With VinoFact the vintage comes from the picked wine (`utils/vintage.ts`): read-only
+        // there, so the Studio always shows VinoFact + the shop's N.V. switch.
+        vinofactEnabled
+          ? f('vintage', 'string', {
+              readOnly: ({ parent }) => !!(parent as { vinofactWineId?: string })?.vinofactWineId,
+              description: ctx.t.default('wine.fields.vintage.vinofactDescription'),
+            })
+          : f('vintage', 'string'),
       ],
       // preview: {
       //   select: {

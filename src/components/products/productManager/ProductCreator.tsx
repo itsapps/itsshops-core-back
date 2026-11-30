@@ -86,6 +86,8 @@ export function ProductCreator(): ReactElement {
   // Only a hint: an empty product tax category inherits it (and follows a later change of it)
   const [shopDefaultTaxCategoryId, setShopDefaultTaxCategoryId] = useState<string | undefined>()
   const [loadingTax, setLoadingTax] = useState(true)
+  /** Published `shopSettings.showNonVintage`: what a non-vintage VinoFact wine's vintage becomes. */
+  const [showNonVintage, setShowNonVintage] = useState(false)
   // Product level only (decisions 1 + 2); published documents only — a published product must
   // not reference a draft-only one
   const [categoryOptions, setCategoryOptions] = useState<ChoiceOption[]>([])
@@ -137,6 +139,7 @@ export function ProductCreator(): ReactElement {
       .fetch<{
         categories: (Pick<CoreTaxCategory, '_id'> & { title: string | undefined; code: string })[]
         defaultCategoryId: string | null
+        showNonVintage: boolean
       }>(
         `{
           "categories": *[_type == "taxCategory"]{
@@ -147,12 +150,14 @@ export function ProductCreator(): ReactElement {
             ),
             "code": code.current
           },
-          "defaultCategoryId": *[_type == "shopSettings"][0].defaultTaxCategory._ref
+          "defaultCategoryId": *[_type == "shopSettings"][0].defaultTaxCategory._ref,
+          "showNonVintage": *[_type == "shopSettings" && !(_id in path("drafts.**"))][0].showNonVintage == true
         }`,
         { locale: defaultLocale },
       )
       .then((data) => {
         const { categories, defaultCategoryId } = data
+        setShowNonVintage(data.showNonVintage)
         setTaxCategories(categories.map((t) => ({ ...t, title: t.title || '' })))
         setShopDefaultTaxCategoryId(defaultCategoryId ?? undefined)
       })
@@ -219,7 +224,7 @@ export function ProductCreator(): ReactElement {
         manufacturerIds,
       })
       const targets = rows.flatMap((row) => {
-        const variantId = addWineVariantToTx(tx, productId, row)
+        const variantId = addWineVariantToTx(tx, productId, row, { showNonVintage })
         return variantId && row.wine ? [{ variantId, wineId: row.wine.id }] : []
       })
       const ok = await commitProduct(tx, targets.length, productId)
@@ -235,6 +240,7 @@ export function ProductCreator(): ReactElement {
       globalWeight,
       categoryIds,
       manufacturerIds,
+      showNonVintage,
       commitProduct,
       importBottleImagesInBackground,
     ],

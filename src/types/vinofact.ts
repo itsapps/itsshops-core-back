@@ -3,6 +3,8 @@ export type VinofactWine = {
   slug: string
   title: string
   year: string | null
+  /** VinoFact's N.V. flag — beats `year` (VinoFact defaults `year` to 2022). */
+  nonVintage: boolean
   editUrl: string
 }
 

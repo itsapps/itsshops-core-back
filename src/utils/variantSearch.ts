@@ -1,3 +1,5 @@
+import { VINTAGE_ORDER } from './variantOrder'
+
 /**
  * Search for the plugin-level variant reference picker (`components/references/`): Sanity's own
  * reference search only matches the target's own fields, so a variant without an own title
@@ -98,7 +100,7 @@ export function buildVariantSearch({ input, filter, filterParams, lang }: Varian
 
   const query =
     `*[${conditions.join(' && ')}]` +
-    ` | order(coalesce(product->cmsTitle, product->title[language == $${p('lang')}][0].value) asc, wine.vintage desc)` +
+    ` | order(coalesce(product->cmsTitle, product->title[language == $${p('lang')}][0].value) asc, ${VINTAGE_ORDER})` +
     ` [0...${limit}] { _id, _type }`
 
   return { query, params }

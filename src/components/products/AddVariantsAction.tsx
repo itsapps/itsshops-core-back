@@ -64,6 +64,7 @@ type LoadResult = {
   variants: ExistingVariant[]
   categories: (Pick<CoreTaxCategory, '_id'> & { title: string | undefined; code: string })[]
   shopDefaultTaxCategoryId: string | null
+  showNonVintage: boolean
 }
 
 // Raw perspective: existing variants include drafts. Both versions of an edited variant count
@@ -90,7 +91,8 @@ const LOAD_QUERY = `{
     ),
     "code": code.current
   },
-  "shopDefaultTaxCategoryId": *[_type == "shopSettings" && ${PUBLISHED}][0].defaultTaxCategory._ref
+  "shopDefaultTaxCategoryId": *[_type == "shopSettings" && ${PUBLISHED}][0].defaultTaxCategory._ref,
+  "showNonVintage": *[_type == "shopSettings" && ${PUBLISHED}][0].showNonVintage == true
 }`
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -120,6 +122,7 @@ export function AddVariantsDialog({
   const [existingVariants, setExistingVariants] = useState<ExistingVariant[]>([])
   const [taxCategories, setTaxCategories] = useState<TaxCategory[]>([])
   const [shopDefaultTaxCategoryId, setShopDefaultTaxCategoryId] = useState<string | undefined>()
+  const [showNonVintage, setShowNonVintage] = useState(false)
   const [loadingTax, setLoadingTax] = useState(true)
   const [loading, setLoading] = useState(true)
 
@@ -140,6 +143,7 @@ export function AddVariantsDialog({
         setExistingVariants(data.variants)
         setTaxCategories(data.categories.map((t) => ({ ...t, title: t.title || '' })))
         setShopDefaultTaxCategoryId(data.shopDefaultTaxCategoryId ?? undefined)
+        setShowNonVintage(data.showNonVintage)
       } catch (err: any) {
         toast.push({
           status: 'error',
@@ -223,7 +227,7 @@ export function AddVariantsDialog({
 
       const tx = client.transaction()
       const targets = rows.flatMap((r) => {
-        const variantId = addWineVariantToTx(tx, productId, r)
+        const variantId = addWineVariantToTx(tx, productId, r, { showNonVintage })
         return variantId && r.wine ? [{ variantId, wineId: r.wine.id }] : []
       })
       const ok = await commitTransaction(tx, targets.length, onClose)
@@ -235,6 +239,7 @@ export function AddVariantsDialog({
       client,
       product,
       productId,
+      showNonVintage,
       onClose,
       commitTransaction,
       importBottleImagesInBackground,

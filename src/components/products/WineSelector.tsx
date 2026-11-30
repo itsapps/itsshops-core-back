@@ -3,7 +3,8 @@ import { Autocomplete } from '@sanity/ui/autocomplete'
 import { Menu, MenuButton, MenuDivider, MenuItem } from '@sanity/ui/menu'
 import { useToast } from '@sanity/ui/toast'
 import { ReactElement, useCallback, useEffect, useMemo, useState } from 'react'
-import { FormField, type ObjectInputProps, PatchEvent, set, unset } from 'sanity'
+import { FormField, type ObjectInputProps, PatchEvent, set, unset, useFormValue } from 'sanity'
+import { IntentLink } from 'sanity/router'
 
 import {
   EllipsisHorizontalIcon,
@@ -15,7 +16,23 @@ import {
 // import { WineIcon } from '../assets/icons'
 import { useITSContext } from '../../context/ITSCoreProvider'
 import { VinofactWine } from '../../types'
+import { variantDetails } from '../../utils/variantLabel'
+import { vinofactVintageLabel, vintageFromVinofact } from '../../utils/vintage'
+import { compareWineTitleVintage } from '../../utils/wineName'
 import { WinePreview } from './WinePreview'
+
+/** The published `shopSettings.showNonVintage` (drafts don't count). */
+const SHOW_NON_VINTAGE_QUERY =
+  '*[_type == "shopSettings" && !(_id in path("drafts.**"))][0].showNonVintage == true'
+
+/** The product's other published variants — for the duplicate N.V. hint. */
+const OTHER_VARIANTS_QUERY = `*[_type == "productVariant" && product._ref == $productId && _id != $id &&
+  !(_id in path("drafts.**")) && !(_id in path("versions.**"))]{_id, wine}`
+
+/** `drafts.x` / `versions.<release>.x` → `x`. */
+function publishedDocId(id: string): string {
+  return id.replace(/^(drafts\.|versions\.[^.]+\.)/, '')
+}
 
 interface WineOption {
   value: string
@@ -55,10 +72,13 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
 
   // const hasError = validationErrors.length > 0
 
-  const { vinofactClient, secretsLoading, studioT, componentT } = useITSContext()
+  const { vinofactClient, sanityClient, secretsLoading, studioT, componentT, format, localizer } =
+    useITSContext()
   const toast = useToast()
 
   const [wines, setWines] = useState<VinofactWine[]>([])
+  /** Loaded together with the wines, so no wine can be picked before the switch is known. */
+  const [showNonVintage, setShowNonVintage] = useState(false)
   const [loading, setLoading] = useState(true)
   const [isReplacing, setIsReplacing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -78,12 +98,12 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
     setError(null)
     setLoading(true)
     try {
-      const data = await vinofactClient.getWines()
-      const sorted = [...data.wines].sort((a, b) => {
-        const titleComp = a.title.localeCompare(b.title)
-        return titleComp === 0 ? (Number(b.year) || 0) - (Number(a.year) || 0) : titleComp
-      })
-      setWines(sorted)
+      const [data, nonVintageOn] = await Promise.all([
+        vinofactClient.getWines(),
+        sanityClient.fetch<boolean>(SHOW_NON_VINTAGE_QUERY, {}, { perspective: 'raw' }),
+      ])
+      setShowNonVintage(nonVintageOn)
+      setWines([...data.wines].sort(compareWineTitleVintage))
     } catch (err: any) {
       toast.push({
         status: 'error',
@@ -94,7 +114,7 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
     } finally {
       setLoading(false)
     }
-  }, [vinofactClient, secretsLoading, toast, componentT])
+  }, [vinofactClient, sanityClient, secretsLoading, toast, componentT])
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch wines on mount
@@ -119,10 +139,11 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
     (id: string) => {
       const selection = wines.find((w) => w.id === id)
       if (selection) {
+        const vintage = vintageFromVinofact(selection, { showNonVintage })
         onChange(
           PatchEvent.from([
             set(selection.id, ['vinofactWineId']),
-            set(selection.year, ['vintage']),
+            vintage ? set(vintage, ['vintage']) : unset(['vintage']),
           ]),
         )
       } else {
@@ -130,7 +151,7 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
       }
       setIsReplacing(false)
     },
-    [onChange, wines],
+    [onChange, wines, showNonVintage],
   )
   const handleClearSelection = useCallback(() => {
     onChange(unset(['vinofactWineId']))
@@ -144,9 +165,57 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
   const handleIsReplacing = useCallback(() => setIsReplacing(true), [])
 
   const filterOption = useCallback((query: string, option: WineOption) => {
-    const { title, year } = option.payload
-    return `${title} ${year}`.toLowerCase().includes(query.toLowerCase())
+    const label = vinofactVintageLabel(option.payload)
+    return `${option.payload.title} ${label ?? ''}`.toLowerCase().includes(query.toLowerCase())
   }, [])
+
+  // ─── Duplicate N.V. hint ────────────────────────────────────────────────────
+  // Another published variant of this product with a non-vintage wine and the same volume can't
+  // be told apart in the shop: suggest switching that variant to this wine instead (a hint only).
+  const docId = useFormValue(['_id']) as string | undefined
+  const productRef = useFormValue(['product']) as { _ref?: string } | undefined
+  const productId = productRef?._ref
+  const volume = value?.volume as number | undefined
+  const [otherVariants, setOtherVariants] = useState<
+    { _id: string; wine?: { vinofactWineId?: string; volume?: number } }[]
+  >([])
+  const checkNonVintage = !!selectedWine?.nonVintage && !!productId && !!docId && !!volume
+
+  useEffect(() => {
+    if (!checkNonVintage) return undefined
+    let cancelled = false
+    sanityClient
+      .fetch<typeof otherVariants>(
+        OTHER_VARIANTS_QUERY,
+        { productId, id: publishedDocId(docId!) },
+        { perspective: 'raw' },
+      )
+      .then((res) => {
+        if (!cancelled) setOtherVariants(res)
+      })
+      .catch(() => {
+        // Only a hint: without it nothing breaks
+        if (!cancelled) setOtherVariants([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [checkNonVintage, sanityClient, productId, docId])
+
+  // Cheap (a handful of variants): computed per render, no memo
+  const nonVintageConflict = checkNonVintage
+    ? otherVariants
+        .map((v) => ({
+          variantId: v._id,
+          volume: v.wine?.volume,
+          wine: wines.find((w) => w.id === v.wine?.vinofactWineId),
+        }))
+        .find((v) => v.wine?.nonVintage && v.volume === volume && v.wine.id !== selectedWine?.id)
+    : undefined
+
+  const volumeText = volume
+    ? variantDetails({ localizer, format }, { kind: 'wine', wineVolume: volume }) || String(volume)
+    : ''
 
   const renderOption = useCallback(
     (option: WineOption) => (
@@ -258,6 +327,32 @@ export function WineSelector(props: ObjectInputProps): ReactElement {
           </FormField>
         </Stack>
       )}
+      {/* Stays mounted, so the hint is announced when it appears */}
+      <div role="status">
+        {nonVintageConflict && (
+          <Card padding={3} radius={2} tone="caution" border>
+            <Stack gap={3}>
+              <Text size={1} weight="semibold">
+                {componentT.default('vinofact.nonVintage.title')}
+              </Text>
+              <Text size={1}>
+                {componentT.default('vinofact.nonVintage.variantLine', undefined, {
+                  volume: volumeText,
+                  other: nonVintageConflict.wine?.title ?? '',
+                })}
+              </Text>
+              <Text size={1}>
+                <IntentLink
+                  intent="edit"
+                  params={{ id: nonVintageConflict.variantId, type: 'productVariant' }}
+                >
+                  {componentT.default('vinofact.nonVintage.openVariant')}
+                </IntentLink>
+              </Text>
+            </Stack>
+          </Card>
+        )}
+      </div>
       {renderDefault({ ...props, renderField: renderFieldOverride })}
       {/* <Card radius={2}>
         <Stack gap={4}>

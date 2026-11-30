@@ -104,6 +104,21 @@ a tab per enabled `schemaSettings.productKinds` value — **wine / physical / di
   seed's name ("Gibt es schon: X — Jahrgänge dort hinzufügen?"). Other kinds: products of the
   kind with the same `normalizeTitle` (debounced 300 ms). Shown in a caution card with
   `IntentLink`s, announced once (sr-only `role="status"`); never a submit reason.
+- **Non-vintage wines (N.V.):** VinoFact's `nonVintage` flag is shown as "N.V." everywhere the
+  Studio shows a VinoFact wine's vintage (`utils/vintage.ts` `vinofactVintageLabel`, independent of
+  the shop switch; `—` when there is none): `WinePreview`, the grid row header, `wineName` (not
+  appended when the name already ends with a year or "N.V."/"NV" — `endsWithNonVintage`), the row
+  labels, and both pickers' search (`filterWineOption`, `WineSelector.filterOption`). Order:
+  `compareVintageDesc` = years desc, then N.V. (its leftover `year` ignored), then no year;
+  `compareWineTitleVintage` is the pickers' load order. The vintage written into new variants
+  comes from `vintageFromVinofact` + the published `shopSettings.showNonVintage`, loaded with the
+  other data (`AddVariantsAction` `LOAD_QUERY`, `ProductCreator`'s tax query; `WineSelector`
+  fetches it together with the wines, so nothing can be picked before it is known). Two N.V. wines
+  with the same volume on one product can't be told apart in the shop (same vintage × volume) —
+  `nonVintageConflicts` (`utils/wineName.ts`) finds them among the ticked cells and the product's
+  `existingWineKeys`; `NonVintageNotice` (`duplicates.tsx`, caution card, announced once via
+  sr-only `role="status"`, no links) says to switch the existing variant to the new wine. A hint,
+  never a submit reason.
 - **Inherited values (all tabs):** an empty row price shows the product price as placeholder
   (`PriceField inheritedLabel`, "14,90 € vom Produkt"); the empty tax option says what is
   inherited (`TaxCategoryField inheritedLabel`: product's tax, else the shop default) —
@@ -163,6 +178,13 @@ a tab per enabled `schemaSettings.productKinds` value — **wine / physical / di
 
 Related product components: `AddVariantsAction` / `AddVariantsPane` (document action on `product` to
 add variants inline), `WineSelector` / `WinePreview`.
+
+**`WineSelector` (variant document's `wine` input):** picking a wine writes `vinofactWineId` and
+`vintage` from `vintageFromVinofact` (or unsets `vintage`); `vintage` itself renders read-only via
+`renderDefault`. When the picked wine is `nonVintage`, it loads the product's other **published**
+variants (`_id !=` the published id — `drafts.` and `versions.<release>.` stripped) and, if one
+has another N.V. wine with the same volume, shows a caution card with an `IntentLink` to that
+variant inside an always-mounted `role="status"` wrapper.
 
 ### VinoFact bottle image import (`shop.vinofact`)
 

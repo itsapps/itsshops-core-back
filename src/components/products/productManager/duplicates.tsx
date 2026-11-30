@@ -154,6 +154,54 @@ export function DuplicateNotice({ lines }: { lines: DuplicateLine[] }): ReactEle
   )
 }
 
+/**
+ * Caution card for non-vintage wines that would share a volume on this product (decision: switch
+ * the existing variant to the new wine instead). `lines` are ready-made texts. A hint, not a
+ * submit reason (the editor may be mid-switch). Announced once when conflicts appear, like
+ * `DuplicateNotice`. No links: the grid has no variant ids and the editor is on that product.
+ */
+export function NonVintageNotice({
+  lines,
+}: {
+  lines: { key: string; text: string }[]
+}): ReactElement {
+  const { componentT } = useITSContext()
+  const hasHits = lines.length > 0
+  const [prevHasHits, setPrevHasHits] = useState(false)
+  const [announcement, setAnnouncement] = useState('')
+  if (hasHits !== prevHasHits) {
+    setPrevHasHits(hasHits)
+    setAnnouncement(hasHits ? componentT.default('vinofact.nonVintage.announce') : '')
+  }
+
+  return (
+    <>
+      <span role="status" style={srOnly}>
+        {announcement}
+      </span>
+      {hasHits && (
+        <Card tone="caution" padding={3} radius={2} border>
+          <Stack gap={3}>
+            <Text size={1} weight="semibold">
+              {componentT.default('vinofact.nonVintage.title')}
+            </Text>
+            <Stack as="ul" gap={2} style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+              {lines.map((line) => (
+                <Text as="li" key={line.key} size={1}>
+                  {line.text}
+                </Text>
+              ))}
+            </Stack>
+            <Text size={1} muted>
+              {componentT.default('vinofact.nonVintage.hint')}
+            </Text>
+          </Stack>
+        </Card>
+      )}
+    </>
+  )
+}
+
 /** Duplicate check by title for the physical/digital/bundle tabs (only when creating). */
 export function useTitleDuplicates(
   kind: ProductKind,

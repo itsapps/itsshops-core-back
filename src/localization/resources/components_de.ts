@@ -204,6 +204,15 @@ export default {
       noImageDescription: 'VinoFact hat für diesen Wein kein Flaschenbild.',
       failed: 'Flaschenbild konnte nicht übernommen werden',
     },
+    nonVintage: {
+      title: 'Im Shop nicht unterscheidbar',
+      announce: 'Hinweis: zwei jahrgangslose Weine mit derselben Flaschengröße.',
+      line: '{{wine}} und {{other}} — {{volume}}: beide ohne Jahrgang (N.V.) bei derselben Flaschengröße.',
+      hint: 'Bestehende Variante auf den neuen Wein umstellen, statt eine zweite anzulegen.',
+      variantLine:
+        'Im Shop nicht unterscheidbar: {{volume}} gibt es schon mit einem anderen jahrgangslosen Wein ({{other}}). Bestehende Variante auf den neuen Wein umstellen:',
+      openVariant: 'Bestehende Variante öffnen',
+    },
     bottleImages: {
       action: 'Flaschenbilder aus VinoFact übernehmen',
       running: 'Flaschenbilder werden übernommen…',

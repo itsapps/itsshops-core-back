@@ -19,14 +19,78 @@ export function normalizeWineName(title: string): string {
   return normalizeTitle(stripYear(title))
 }
 
-type WineLike = { id: string; title: string; year: string | null }
+type WineLike = { id: string; title: string; year: string | null; nonVintage?: boolean }
 
-/** Newest vintage first; wines without a year last; then by title. */
+/** Sort rank: a year (by itself), then N.V., then no year. An N.V. wine's leftover year is ignored. */
+function vintageRank(w: WineLike): number {
+  if (w.nonVintage) return -1
+  return Number(w.year) || -2
+}
+
+/** Newest vintage first, then non-vintage (N.V.) wines, then wines without a year; then by title. */
 export function compareVintageDesc(a: WineLike, b: WineLike): number {
-  const ya = Number(a.year) || 0
-  const yb = Number(b.year) || 0
-  if (ya !== yb) return yb - ya
+  const ra = vintageRank(a)
+  const rb = vintageRank(b)
+  if (ra !== rb) return rb - ra
   return a.title.localeCompare(b.title)
+}
+
+/** By title, then newest vintage first (N.V. after the years) — the wine pickers' list order. */
+export function compareWineTitleVintage(a: WineLike, b: WineLike): number {
+  return a.title.localeCompare(b.title) || compareVintageDesc(a, b)
+}
+
+/** "Brut Rosé NV" / "… N.V." — a VinoFact name that already says it is non-vintage. */
+export function endsWithNonVintage(title: string): boolean {
+  return /\bN\.?V\.?$/i.test(title.trim())
+}
+
+export type NonVintageConflict = {
+  /** The ticked cell's wine. */
+  wineId: string
+  /** The other N.V. wine with the same volume — an existing variant's or another ticked cell's. */
+  otherWineId: string
+  volume: number
+}
+
+/**
+ * Pairs of non-vintage wines that would end up with the same volume on one product: in the shop
+ * both are "N.V." (or no vintage) + that volume, so neither the variant picker nor an order can
+ * tell them apart. `ticked` / `existingKeys` are `wineId:volume` keys; wines missing from
+ * `winesById` don't count. Each pair once.
+ */
+export function nonVintageConflicts(
+  ticked: Iterable<string>,
+  existingKeys: Iterable<string>,
+  winesById: Map<string, Pick<WineLike, 'nonVintage'>>,
+): NonVintageConflict[] {
+  const parse = (key: string) => {
+    const at = key.lastIndexOf(':')
+    return { wineId: key.slice(0, at), volume: Number(key.slice(at + 1)) }
+  }
+  const isNv = (id: string) => !!winesById.get(id)?.nonVintage
+  const existing = [...existingKeys].map(parse).filter((c) => isNv(c.wineId))
+  const tickedNv = [...ticked].map(parse).filter((c) => isNv(c.wineId))
+  const conflicts: NonVintageConflict[] = []
+  const seen = new Set<string>()
+  const add = (wineId: string, otherWineId: string, volume: number) => {
+    const pair = `${[wineId, otherWineId].sort().join('|')}:${volume}`
+    if (seen.has(pair)) return
+    seen.add(pair)
+    conflicts.push({ wineId, otherWineId, volume })
+  }
+  tickedNv.forEach((cell, i) => {
+    for (const e of existing) {
+      if (e.volume === cell.volume && e.wineId !== cell.wineId)
+        add(cell.wineId, e.wineId, cell.volume)
+    }
+    for (const other of tickedNv.slice(i + 1)) {
+      if (other.volume === cell.volume && other.wineId !== cell.wineId) {
+        add(cell.wineId, other.wineId, cell.volume)
+      }
+    }
+  })
+  return conflicts
 }
 
 /** Every wine whose normalized name matches one of the seeds' (the seeds included). */
