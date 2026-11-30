@@ -29,3 +29,6 @@ that future-you would otherwise re-litigate.
 - [studio-child-lists-and-list-preview.md](studio-child-lists-and-list-preview.md) — product and
   option group open one live list (document + children + "New …"); new documents get their id via
   `replaceCurrent`; the product row's variant summary lives in the preview `media`.
+- [variant-reference-picker.md](variant-reference-picker.md) — references to `productVariant` only
+  use core's picker (plugin-level input, follows `product->` in the query); no denormalised search
+  field, internal links keep Sanity's input, Sanity's own select patch.

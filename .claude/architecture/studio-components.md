@@ -390,6 +390,7 @@ customer refs.
   Wrapped in `ChangeIndicator` (field-change markers).
 - **Follow-up option:** multi-`to` (internal links) — run when every other `to` type has a `title`,
   search those on `title[].value`, pass all `to` types.
+- Why this way: ADR `decisions/variant-reference-picker.md`.
 
 ## Other custom components (`src/components/`)
 
