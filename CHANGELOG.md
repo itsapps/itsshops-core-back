@@ -4,6 +4,21 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## 8.1.0
+
+- **Variant references find variants by their product:** every reference whose `to` is exactly
+  `productVariant` (discount/exclusion selectors, bundle items, `variantReferences()`,
+  `variantReference()`, a shop's own variant refs) gets core's picker instead of Sanity's. It
+  searches the variant title, the product's title and internal name, vintage, SKU and option
+  titles; several words match in any order ("riesling 2023"). The arrow button lists every
+  allowed variant (max 100). Published variants only; the
+  field's `options.filter` still applies. References to several types (internal links) keep
+  Sanity's picker.
+- **Internal product name in variant labels:** the variant preview (`[Product]` fallback title and
+  the product hint), the bundle item preview and the Product Manager's bundle dropdown show the
+  product's `cmsTitle` when it has one. The bundle dropdown matches every typed word in any order.
+- **Upgrading:** nothing to change.
+
 ## 8.0.0
 
 Pair with core-front 7.0.0 (automatic discounts shown on products, compare-at price removed,
