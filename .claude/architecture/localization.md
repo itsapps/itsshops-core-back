@@ -143,6 +143,13 @@ works.
 
 **Date fields:** `ctx.format.dateFormat('date')` → `DD.MM.YYYY` (de) / `YYYY-MM-DD` (en); stored
 as `YYYY-MM-DD` (e.g. `discount.validFrom` / `validTo`, so validation compares strings).
+Gotchas (Sanity 6 `DateInput`, parse via `@sanity/util/legacyDateFormat`, on blur / Enter): an
+incomplete date (`18.11.` — no year is assumed) shows **"Invalid date. Must be on the format
+"DD.MM.YYYY""** — hardcoded English in `@sanity/util`, not an i18n key, reported through Sanity's
+internal `ParseErrorsContext` (outside the validation pipeline), so no locale bundle, schema option
+or field wrapper translates it; only an own input component could (rejected 2026-11-30: too much to
+maintain for one message). A **two-digit year** (`30.11.26`) parses **without error as year 0026**
+(stored `0026-11-30`) — a discount that then never applies.
 
 ## UI languages vs field languages (`src/config/localization.ts`)
 `getLanguages({ ui, fields, defaultLocale })` resolves two **separate** sets from

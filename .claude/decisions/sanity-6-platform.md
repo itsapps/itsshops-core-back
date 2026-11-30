@@ -21,7 +21,9 @@ v3/React-18 patterns.
   `package.json` matches the reference customers: `sanity ^6.9.2`,
   `react`/`react-dom` `^19.2`, dev dep `@types/node`, no `overrides.vite`. `react` and `react-dom`
   must **resolve to the identical version** — `sanity build` aborts with "Incompatible React
-  versions" otherwise; update both together (`npm install react@^19.2 react-dom@^19.2`).
+  versions" otherwise; update both together (`npm install react@^19.2 react-dom@^19.2`). `npm update
+  sanity` alone can raise `react` but leave `react-dom` (seen 2026-11-30: 19.3.1 vs 19.2.8) — run
+  `npm update sanity react react-dom`.
 - When a customer `npm link`s core-back, React/Sanity/styled-components can get duplicated and throw
   invalid-hook-call errors. Resolve via `resolve.dedupe` in the **customer's** `sanity.cli.ts` (vite
   config), not in core-back's (which stays minimal). See
