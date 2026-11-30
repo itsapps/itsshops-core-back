@@ -66,6 +66,9 @@ Schema/document title & description also auto-resolve from the `schema` namespac
   the Studio labels the member — in the add menu and the item list — with its own untranslated
   "Reference to <type>". Not filled in automatically; every core array of references sets it
   (core-back 7.0.0), and `builders.variantReference()` / `variantReferences()` carry it.
+  A reference to `productVariant` is labelled as a variant ("Product variant" /
+  "Produktvariante", `productVariant.title`), never "Product": a variant can be a wine vintage, a
+  bundle or a physical product option, and editors pick a specific one.
 - **Option auto-translation** — a `string` field **or an array of strings** (checkbox list) with an
   `options.list` gets each option's missing `title` filled from `fields.<name>.options.<value>`
   (resolved under the document's namespace first). Without titles Sanity treats `{ value }` entries
@@ -99,7 +102,7 @@ instead of re-deriving the same field clusters:
 | `module({ fields, groups?, allowAnchor?, allowTheme? })` | wraps content fields and appends a `settings` group (`disabled`, optional `anchorId`, `theme`) — the standard page-module shape |
 | `internalLinkFields` / `externalLinkFields` | reference/url link field clusters; internal is feature-aware with conditional-required validation, optional `displayType`, and opt-in `includeSystemPages` (fixed routes like the withdrawal form, as an alternative to the reference) |
 | `actionGroup({ max?, … })` | an array of internal-link "actions" with a localized preview |
-| `variantReferences` / `variantReference` | references to `productVariant` (filtered to non-archived, `disableNew`, translated member title) |
+| `variantReferences` / `variantReference` | references to `productVariant` (filtered to non-archived, `disableNew`, member title `productVariant.title`) |
 | `priceField` | a positive `number` field rendered with the `PriceInput` component |
 | `inherited(field, spec)` / `inheritedBy(field, spec)` | mark a field that a variant inherits from its product: only adds `options.inherit` / `options.inheritedBy` (`InheritSpec`, one per field in `utils/inheritance.ts` `INHERIT_SPECS`); the plugin-level `form.components.field` `InheritanceField` renders the hint. **No field-level `components`:** Sanity replaces a type's `components` and `options` with the field's (shallow, no merge) — a field-level `components.field` dropped the i18n fields' language input. For the same reason a field of a type with own options must repeat them (`localeAltImage` → `options: { hotspot: true }`). The field **must** have a static description (`fields_*.ts`) — Sanity links `aria-describedby` to the description only then. See `studio-components.md` → "Inheritance hints" |
 | `countryCodeField` / `countryCodesField` | country select(s) from `ctx.constants.countryOptions`; single variant adds an async cross-document uniqueness check |

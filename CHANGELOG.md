@@ -4,6 +4,14 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## Unreleased
+
+- **Variant references are labelled as variants:** the bundle item is "Bundle item" / "Paketinhalt"
+  (was "Product"), its reference field and the items of `variantReferences()` are "Product
+  variant" / "Produktvariante". Labels only — field names and data are unchanged.
+- **Upgrading:** nothing to change. A shop that labels its own `variantReferences()` field
+  "Products" may want to rename that label.
+
 ## 8.1.0
 
 - **Variant references find variants by their product:** every reference whose `to` is exactly

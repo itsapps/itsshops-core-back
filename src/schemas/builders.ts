@@ -151,7 +151,7 @@ export const createBuilders = (factory: CoreFactory, ctx: ITSContext): ITSBuilde
         of: [
           {
             type: 'reference',
-            title: ctx.t.default('product.title'),
+            title: ctx.t.default('productVariant.title'),
             to: [{ type: 'productVariant' }],
             options: { disableNew: true, filter: 'status != "archived"' },
           },

@@ -520,13 +520,13 @@ export default {
     },
   },
   bundleItem: {
-    title: 'Product',
+    title: 'Bundle item',
     fields: {
       quantity: {
         title: 'Quantity',
       },
       product: {
-        title: 'Product',
+        title: 'Product variant',
       },
     },
     preview: {

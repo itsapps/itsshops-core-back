@@ -526,13 +526,13 @@ export default {
     },
   },
   bundleItem: {
-    title: 'Produkt',
+    title: 'Paketinhalt',
     fields: {
       quantity: {
         title: 'Anzahl',
       },
       product: {
-        title: 'Produkt',
+        title: 'Produktvariante',
       },
     },
     preview: {
