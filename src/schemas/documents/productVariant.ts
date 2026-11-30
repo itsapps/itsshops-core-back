@@ -198,6 +198,7 @@ export const productVariant: ITSDocumentDefinition = {
     const previewSelect = {
       variantTitle: 'title',
       productTitle: 'product.title',
+      productCmsTitle: 'product.cmsTitle',
       image: 'image',
       productImage: 'product.image',
       kind: 'kind',
@@ -249,6 +250,7 @@ export const productVariant: ITSDocumentDefinition = {
         prepare({
           variantTitle,
           productTitle,
+          productCmsTitle,
           options,
           optionTitle0,
           optionTitle1,
@@ -262,7 +264,8 @@ export const productVariant: ITSDocumentDefinition = {
           bundleItems,
         }) {
           const vTitle = ctx.localizer.value(variantTitle)
-          const pTitle = ctx.localizer.value(productTitle)
+          // internal name first: two products can share a public title
+          const pTitle = productCmsTitle || ctx.localizer.value(productTitle)
           const title = vTitle ?? (pTitle ? `[${pTitle}]` : '')
 
           const kindSubtitle = buildSubtitle(ctx, kind, {

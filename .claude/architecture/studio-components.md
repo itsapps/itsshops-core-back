@@ -348,6 +348,49 @@ product fallbacks"). Both forms say so live, on top of the static descriptions i
   button (O4): editors clear the field. `seo` has only the static text (sub-field merge).
 - Strings: `components_*.ts` → `inheritance.*`.
 
+### Variant reference picker (`src/components/references/`)
+
+Sanity's reference search only matches the target's own fields, so a variant without an own title
+couldn't be found by its product's name. **Wiring:** plugin-level `form.components.input` ←
+`VariantReferenceInputSwitch` (`src/index.ts`, next to `InheritanceField`); no per-field setup, so
+customer schemas get it too. It matches when `isVariantReferenceType(schemaType)`
+(`utils/variantSearch.ts`): a reference — directly or via an alias such as a `variantLink` array
+member; cross-dataset/global refs don't count — whose `to` is **exactly** `[productVariant]`.
+Multi-`to` references (internal links in menus/buttons) keep Sanity's input (owner, 2026-11-30:
+almost no internal link points at a variant). Covers discount/exclusion selectors (weak),
+`bundleItem.product` (function filter), `variantReferences()`, `variantReference()`, raw
+customer refs.
+
+- **Search** (`buildVariantSearch`, tests `tests/variantSearch.test.ts`): up to 6 whitespace terms,
+  each a param `$tN` = `term*` (GROQ `match` is token-prefix based), all ANDed; a term matches
+  the variant title, `product->title`, `product->cmsTitle`, `wine.vintage`, `sku` or option titles.
+  Published variants only (no drafts/versions — like the Product Manager). Sorted by product
+  internal name/default-locale title, then vintage desc; max 30 hits. 250 ms debounce, stale
+  responses dropped (request counter). The **open button** (chevron, as in Sanity's picker; label
+  `variantReferenceInput.showAll`) runs the same query without terms: every variant the filter
+  allows, max 100; typing replaces that list.
+- **`options.filter`** is ANDed: string with `filterParams`, or a function called with the same
+  context as Sanity's `resolveUserDefinedFilter` (`document`, `parentPath`, `parent`,
+  `perspective`, `getClient`). Own params get the prefix `__vrs_` when a filter param collides.
+  A failing filter/query → error toast, no results (no silent fallback).
+- **Edit state like Sanity's input:** the search shows while `!value._ref || focusPath[0] ===
+  '_ref'`. Array items: Sanity's `ReferenceItem` shows its own preview + menu and renders our input
+  only while editing. Single fields: our preview + menu (clear / replace / open via
+  `navigateIntent`). Replace = `onPathFocus(['_ref'])` (focus moves into the search), select or
+  cancel = `onPathFocus([])`. Read-only: preview + "open" only.
+- **Write rule:** select = `setIfMissing({})`, `set(schemaType.name, ['_type'])`, `set(id,
+  ['_ref'])`, `_weak` set/unset by `schemaType.weak`, `unset(['_strengthenOnPublish'])` — Sanity's
+  own patch minus the draft branch. **Never** `set({ _type: 'reference', … })`: an aliased member
+  (`variantLink`) would get the wrong `_type` and weak discount refs would lose `_weak` (blocking
+  deletion of old vintages). Clear = `unset()`.
+- **a11y:** `elementProps` (`id`, `ref`, `onFocus`, `onBlur`) spread on the `Autocomplete`, so the
+  field label and validation focus work; options/value render with Sanity's `Preview`; result count
+  / "no results" in a `role="status"` line; icon buttons have translated `aria-label`s
+  (`components_*.ts` → `variantReferenceInput.*`, Sanity's `inputs.reference.*` for clear/replace).
+  Wrapped in `ChangeIndicator` (field-change markers).
+- **Follow-up option:** multi-`to` (internal links) — run when every other `to` type has a `title`,
+  search those on `title[].value`, pass all `to` types.
+
 ## Other custom components (`src/components/`)
 
 - `PriceInput.tsx` — currency input; the **only** component re-exported publicly
@@ -408,5 +451,6 @@ product fallbacks"). Both forms say so live, on top of the static descriptions i
 
 ## Where each is wired (`src/index.ts`)
 
-`layout` ← `ITSStudioWrapper` · `toolMenu` ← `CustomToolbar` · `tools` ← reducer (renames `media`) + `createTools` ·
+`layout` ← `ITSStudioWrapper` · `toolMenu` ← `CustomToolbar` · `form.components.field` ←
+`InheritanceField` · `form.components.input` ← `VariantReferenceInputSwitch` · `tools` ← reducer (renames `media`) + `createTools` ·
 `document.actions` ← `actionResolver` · structure view components ← `createDefaultDocumentNode`.

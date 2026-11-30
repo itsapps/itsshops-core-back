@@ -15,6 +15,8 @@ export type VariantLabelInput = VariantDetailsInput & {
   /** The variant's own title (i18n value). */
   title?: unknown
   productTitle?: unknown
+  /** The product's internal name; wins over `productTitle` (two products can share a title). */
+  productCmsTitle?: string | null
 }
 
 /**
@@ -46,12 +48,25 @@ export function variantDetails({ localizer, format }: Deps, v: VariantDetailsInp
 /** "Product — Variant title — 0,75 l • 2023"; parts that are empty are left out. */
 export function variantLabel(deps: Deps, v: VariantLabelInput): string {
   return [
-    deps.localizer.value(v.productTitle as never),
+    v.productCmsTitle || deps.localizer.value(v.productTitle as never),
     deps.localizer.value(v.title as never),
     variantDetails(deps, v),
   ]
     .filter(Boolean)
     .join(' — ')
+}
+
+/**
+ * Every whitespace-separated term of `input` occurs in `label` (case-insensitive, any order):
+ * "riesling loiserberg" matches "Ried Loiserberg (Riesling) — 2023". Empty input matches all.
+ */
+export function matchesAllTerms(label: string, input: string): boolean {
+  const haystack = label.toLowerCase()
+  return input
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((term) => haystack.includes(term))
 }
 
 /** Sorts labels alphabetically, numbers by value ("2 l" before "10 l"), case-insensitive. */

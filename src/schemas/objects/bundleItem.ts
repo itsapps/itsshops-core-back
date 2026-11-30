@@ -38,6 +38,7 @@ export const bundleItem: ITSSchemaDefinition = {
       select: {
         variantTitle: 'product.title',
         productTitle: 'product.product.title',
+        productCmsTitle: 'product.product.cmsTitle',
         quantity: 'quantity',
         image: 'product.image',
         productImage: 'product.product.image',
@@ -51,6 +52,7 @@ export const bundleItem: ITSSchemaDefinition = {
       prepare({
         variantTitle,
         productTitle,
+        productCmsTitle,
         quantity,
         image,
         productImage,
@@ -62,7 +64,7 @@ export const bundleItem: ITSSchemaDefinition = {
         optionTitle2,
       }) {
         const vTitle = ctx.localizer.value(variantTitle)
-        const pTitle = ctx.localizer.value(productTitle)
+        const pTitle = productCmsTitle || ctx.localizer.value(productTitle)
         const count = quantity || 0
         const name = [pTitle, vTitle].filter(Boolean).join(' — ')
         return {

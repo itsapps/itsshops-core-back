@@ -700,6 +700,17 @@ export default {
       listLabel: 'Varianten mit eigenem Wert',
     },
   },
+  variantReferenceInput: {
+    noResults: 'Keine Variante gefunden für „{{query}}“',
+    searching: 'Suche …',
+    showAll: 'Alle Varianten anzeigen',
+    noneAvailable: 'Keine Variante verfügbar',
+    resultCount_one: '1 Variante gefunden',
+    resultCount_other: '{{count}} Varianten gefunden',
+    actions: 'Aktionen für die gewählte Variante',
+    open: 'Variante öffnen',
+    searchError: 'Varianten-Suche fehlgeschlagen',
+  },
   exporters: {
     xlsx: {
       inventory: {

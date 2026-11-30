@@ -10,7 +10,7 @@ file that matches the task. `.claude/` is loaded on demand; this file is the alw
 | Authoring/extending schemas — field factory `f`, builders, feature-aware refs, i18n validation | `.claude/architecture/schema-authoring.md` |
 | Translation — field label auto-translation, i18n fields + AI translate, UI languages, overrides | `.claude/architecture/localization.md` |
 | Studio desk structure + how consumers reorder/rename/hide/extend it | `.claude/architecture/studio-structure.md` |
-| Custom studio components, `useITSContext`, tools, document actions, Product Manager | `.claude/architecture/studio-components.md` |
+| Custom studio components, `useITSContext`, tools, document actions, Product Manager, variant reference picker | `.claude/architecture/studio-components.md` |
 | Importing/exporting datasets, schema extract & typegen | `.claude/workflows/datasets.md` |
 | Why a non-obvious choice was made (e.g. Sanity 6 platform) | `.claude/decisions/` |
 

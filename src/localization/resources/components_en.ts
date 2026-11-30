@@ -686,6 +686,17 @@ export default {
       listLabel: 'Variants with an own value',
     },
   },
+  variantReferenceInput: {
+    noResults: 'No variant found for “{{query}}”',
+    searching: 'Searching …',
+    showAll: 'Show all variants',
+    noneAvailable: 'No variant available',
+    resultCount_one: '1 variant found',
+    resultCount_other: '{{count}} variants found',
+    actions: 'Actions for the selected variant',
+    open: 'Open variant',
+    searchError: 'Variant search failed',
+  },
   exporters: {
     xlsx: {
       inventory: {

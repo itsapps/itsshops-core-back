@@ -69,6 +69,7 @@ export interface BundleVariantResult {
   _id: string
   title: string | null
   productTitle: string | null
+  productCmsTitle?: string | null
   kind: string
   wineVolume?: number
   wineVintage?: string

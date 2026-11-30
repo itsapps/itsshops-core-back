@@ -18,6 +18,7 @@ import { media } from 'sanity-plugin-media'
 // import pkg from '../package.json'
 import { CustomToolbar } from './components/CustomToolbar'
 import { InheritanceField } from './components/inheritance/InheritanceField'
+import { VariantReferenceInputSwitch } from './components/references/VariantReferenceInputSwitch'
 // import { CreateWineProducts } from './components/products/CreateWineProducts'
 import { actionResolver } from './config/actions'
 import { createAllCountryOptions } from './config/constants/countries'
@@ -94,9 +95,10 @@ export const itsshopsPlugin = definePlugin<ITSContext>((context) => {
         toolMenu: (props) => CustomToolbar({ ...props }),
       },
     },
-    // Variant ⇄ product inheritance hints (fields marked by builders.inherited / inheritedBy).
+    // Variant ⇄ product inheritance hints (fields marked by builders.inherited / inheritedBy);
+    // variant references (`to: [productVariant]` only) get a picker that searches the product title.
     form: {
-      components: { field: InheritanceField },
+      components: { field: InheritanceField, input: VariantReferenceInputSwitch },
     },
     document: {
       comments: { enabled: false },

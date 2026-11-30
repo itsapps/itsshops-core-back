@@ -10,7 +10,7 @@ import { AddIcon, CloseIcon } from '../../../../assets/icons'
 import { useITSContext } from '../../../../context/ITSCoreProvider'
 import { parseWholeNumber } from '../../../../utils/productManager'
 import { uid } from '../../../../utils/utils'
-import { compareLabels, variantLabel } from '../../../../utils/variantLabel'
+import { compareLabels, matchesAllTerms, variantLabel } from '../../../../utils/variantLabel'
 import { DuplicateNotice, useTitleDuplicates } from '../duplicates'
 import { I18nTitleInputs } from '../fields/I18nTitleField'
 import { AdvancedSection } from '../fields/AdvancedSection'
@@ -151,11 +151,10 @@ export const BundleVariantRowCard = memo(function BundleVariantRowCard(
 
   // Filter out already-selected items and apply local query
   const filteredOptions = useMemo(() => {
-    const q = query.toLowerCase()
     const selectedIds = new Set(row.items.map((i) => i.variantId))
     return allVariantOptions
       .filter((opt) => !selectedIds.has(opt.value))
-      .filter((opt) => getVariantLabel(opt.payload).toLowerCase().includes(q))
+      .filter((opt) => matchesAllTerms(getVariantLabel(opt.payload), query))
   }, [allVariantOptions, row.items, query, getVariantLabel])
 
   const renderOption = useCallback(
@@ -171,7 +170,7 @@ export const BundleVariantRowCard = memo(function BundleVariantRowCard(
 
   const filterOption = useCallback(
     (inputValue: string, option: { value: string; payload: BundleVariantResult }) =>
-      getVariantLabel(option.payload).toLowerCase().includes(inputValue.toLowerCase()),
+      matchesAllTerms(getVariantLabel(option.payload), inputValue),
     [getVariantLabel],
   )
 
@@ -295,6 +294,7 @@ export function BundleTab(props: BundleTabProps): ReactElement {
           kind,
           "title": title,
           "productTitle": product->title,
+          "productCmsTitle": product->cmsTitle,
           "wineVolume": wine.volume,
           "wineVintage": wine.vintage,
           "optionTitles": options[]->title
