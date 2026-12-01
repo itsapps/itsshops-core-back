@@ -42,7 +42,7 @@ says: correct it in VinoFact, then re-pick the wine; editors never see the CLI, 
 the **published** document. `"N.V."` is literal text, the same in every locale; core-front sorts it
 after the years. core-front keeps a copy of the rule (`src/shared/vintage.ts`). Studio GROQ sorts
 vintages with `utils/variantOrder.ts` `VINTAGE_ORDER` (`(wine.vintage == "N.V.") asc, wine.vintage
-desc` — the parentheses are required) so "N.V." doesn't come before the years ("N" > "2").
+desc` — the parentheses are required) so "N.V." doesn't come before the years ("N" > "2"). Why: `decisions/vinofact-non-vintage.md`.
 
 **Product Studio-only fields:** `product.cmsTitle` (internal name: list preview title + search,
 never projected by core-front). `product` has explicit `orderings` (title / internal name via
