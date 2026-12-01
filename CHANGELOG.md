@@ -4,7 +4,9 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
-## Unreleased
+## 8.2.0
+
+Pair with core-front 7.2.0 (N.V. sorting, `itsshops sanity vinofact-vintages`).
 
 - **Non-vintage (N.V.) wines from VinoFact:** VinoFact's `nonVintage` flag (vino-facts 2.31.66) is
   read with the wines. New `shopSettings.showNonVintage` (group "Vinofact", only with
@@ -21,7 +23,7 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
   to the new wine instead.
 - **Upgrading:** nothing to change. To label N.V. wines, turn on "Jahrgangslose Weine als ‚N.V.'
   kennzeichnen" and publish the shop settings, then refresh existing variants with core-front's
-  `itsshops sanity vinofact-vintages` (needs core-front with that command).
+  `itsshops sanity vinofact-vintages` (core-front ≥ 7.2.0).
 
 ## 8.1.1
 
