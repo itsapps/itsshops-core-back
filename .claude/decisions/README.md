@@ -32,3 +32,6 @@ that future-you would otherwise re-litigate.
 - [variant-reference-picker.md](variant-reference-picker.md) — references to `productVariant` only
   use core's picker (plugin-level input, follows `product->` in the query); no denormalised search
   field, internal links keep Sanity's input, Sanity's own select patch.
+- [vinofact-non-vintage.md](vinofact-non-vintage.md) — VinoFact `nonVintage` → literal `"N.V."` in
+  `wine.vintage` behind a per-shop switch (default off); vintage read-only for VinoFact wines,
+  `hide_vintage` ignored, new N.V. bottlings are switched not added, no redirects.
