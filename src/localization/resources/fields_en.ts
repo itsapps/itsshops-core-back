@@ -325,6 +325,22 @@ export default {
     trackingUrlFormat: 'Must start with https:// and contain {code}.',
     slugFormat:
       'Use lowercase letters, numbers and "-" only ("/" for nested paths). Spaces and capitals are removed automatically in the URL.',
+    requiredDefault: 'Required in {{locale}}',
+    requiredAll: 'Missing in: {{missing}}',
+    // Appended to field descriptions by the field factory (visible to Sanity's AI tools)
+    hints: {
+      max: 'Max. {{max}} characters.',
+      recommendedMax: 'Recommended: max. {{max}} characters.',
+      min: 'Min. {{min}} characters.',
+      recommendedMin: 'Recommended: min. {{min}} characters.',
+      range: '{{min}}–{{max}} characters.',
+      recommendedRange: 'Recommended: {{min}}–{{max}} characters.',
+      requiredDefault: 'Required in {{locale}}.',
+      recommendedDefault: 'Recommended in {{locale}}.',
+      requiredAll: 'Required in all languages.',
+      atLeastOne: 'Required in at least one language.',
+      recommendedAtLeastOne: 'Recommended in at least one language.',
+    },
   },
 
   productFieldsets: {
@@ -2053,22 +2069,18 @@ export default {
       metaTitle: {
         title: 'Meta title',
         description: 'Title for search engines and browsers',
-        validation: 'Titles longer than 50 are truncated by search engines and browsers',
       },
       metaDescription: {
         title: 'Meta description',
         description: 'Description for search engines',
-        validation: 'Descriptions longer than 150 are truncated by search engines',
       },
       shareTitle: {
         title: 'Share title',
         description: 'Title for social networks. If empty, the meta title is used',
-        validation: 'Titles longer than 50 are truncated by social networks',
       },
       shareDescription: {
         title: 'Share description',
         description: 'Description for social networks. If empty, the meta description is used',
-        validation: 'Descriptions longer than 150 are truncated by social networks',
       },
       shareImage: {
         title: 'Share image',

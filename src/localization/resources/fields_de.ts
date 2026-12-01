@@ -328,6 +328,22 @@ export default {
     trackingUrlFormat: 'Muss mit https:// beginnen und {code} enthalten.',
     slugFormat:
       'Nur Kleinbuchstaben, Zahlen und "-" ("/" für verschachtelte Pfade). Leerzeichen und Großbuchstaben werden in der URL automatisch entfernt.',
+    requiredDefault: 'Pflicht in {{locale}}',
+    requiredAll: 'Fehlt in: {{missing}}',
+    // Appended to field descriptions by the field factory (visible to Sanity's AI tools)
+    hints: {
+      max: 'Max. {{max}} Zeichen.',
+      recommendedMax: 'Empfohlen: max. {{max}} Zeichen.',
+      min: 'Mind. {{min}} Zeichen.',
+      recommendedMin: 'Empfohlen: mind. {{min}} Zeichen.',
+      range: '{{min}}–{{max}} Zeichen.',
+      recommendedRange: 'Empfohlen: {{min}}–{{max}} Zeichen.',
+      requiredDefault: 'Pflicht in {{locale}}.',
+      recommendedDefault: 'Empfohlen in {{locale}}.',
+      requiredAll: 'Pflicht in allen Sprachen.',
+      atLeastOne: 'Pflicht in mindestens einer Sprache.',
+      recommendedAtLeastOne: 'Empfohlen in mindestens einer Sprache.',
+    },
   },
 
   productFieldsets: {
@@ -2077,23 +2093,19 @@ export default {
       metaTitle: {
         title: 'Meta-Titel',
         description: 'Titel für Suchmaschinen und Browser',
-        validation: 'Titel länger als 50 werden von Suchmaschinen und Browsern abgeschnitten',
       },
       metaDescription: {
         title: 'Meta-Beschreibung',
         description: 'Beschreibung für Suchmaschinen',
-        validation: 'Beschreibungen länger als 150 werden von Suchmaschinen abgeschnitten',
       },
       shareTitle: {
         title: 'Share-Titel',
         description: 'Titel für soziale Netzwerke. Wenn leer, wird der Meta-Titel verwendet',
-        validation: 'Titel länger als 50 werden von sozialen Netzwerken abgeschnitten',
       },
       shareDescription: {
         title: 'Share-Beschreibung',
         description:
           'Beschreibung für soziale Netzwerke. Wenn leer, wird die Meta-Beschreibung verwendet',
-        validation: 'Beschreibungen länger als 150 werden von sozialen Netzwerken abgeschnitten',
       },
       shareImage: {
         title: 'Share-Bild',

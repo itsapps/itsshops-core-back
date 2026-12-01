@@ -8,6 +8,7 @@ import {
   ProductKinds,
 } from '../types'
 import { deepMerge } from '../utils'
+import { buildAssistStyleguide } from './assist'
 import { createCountries } from './constants/countries'
 import { i18nFieldTypes } from './fieldTypes'
 import { getLanguages } from './localization'
@@ -69,6 +70,10 @@ export const mapConfig = (config: ItsshopsConfig): CoreBackConfig => {
 
   const schemaExtensions = ignoreExtensions ? {} : config.schemaExtensions || {}
 
+  const assistStyleguide = buildAssistStyleguide(
+    ignoreExtensions ? undefined : config.i18n?.assistStyleguide,
+  )
+
   const countries = createCountries(uiLocales)
 
   const netlify = {
@@ -103,6 +108,7 @@ export const mapConfig = (config: ItsshopsConfig): CoreBackConfig => {
       fieldLocales,
       defaultLocale,
       localizedFieldTypes,
+      assistStyleguide,
       overrides,
       countries,
     },

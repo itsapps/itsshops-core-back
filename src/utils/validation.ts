@@ -5,6 +5,8 @@ import { TranslatorFunction } from '../types'
 interface ValidatorContext {
   t: TranslatorFunction
   fieldName: string
+  /** Language name of the default locale in the UI language, for messages ("Pflicht in Deutsch"). */
+  localeName?: string
 }
 
 /**
@@ -35,7 +37,9 @@ export const i18nValidators = {
       const customRule = rule.custom((value: (any | null)[]) => {
         const entry = value?.find((item) => item.language === defaultLocale)
         if (!entry?.value) {
-          return ctx.t('validation.requiredDefault', undefined, { locale: defaultLocale })
+          return ctx.t('validation.requiredDefault', undefined, {
+            locale: ctx.localeName ?? defaultLocale,
+          })
         }
         return true
       })
