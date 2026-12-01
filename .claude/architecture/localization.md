@@ -143,7 +143,7 @@ Sanity's AI tools (Content Agent, MCP, AI Assist) read the schema manifest, whic
 `custom()` rules** — and every i18n rule is `custom()` (an i18n value is an array, so built-in
 `max()` would count entries). So the factory appends one sentence per `overrides.i18n` rule to the
 field description (`src/utils/validationHints.ts`, keys `validation.hints.*`), e.g. "Titel für
-Suchmaschinen und Browser. Empfohlen: max. 60 Zeichen." `requiredDefault` names the default
+Suchmaschinen und Browser. Empfohlen: max. 45 Zeichen." `requiredDefault` names the default
 locale's language in the Studio language (`Intl.DisplayNames`: "Pflicht in Deutsch" / "Required in
 German") — also in its error message. No opt-out. Plain (non-i18n) fields get no hint: their
 built-in rules are in the manifest. The Content Agent sees a change only after the customer's

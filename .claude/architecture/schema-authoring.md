@@ -81,7 +81,7 @@ Schema/document title & description also auto-resolve from the `schema` namespac
   `'requiredDefault'` (require default locale), `'requiredDefaultWarning'`, `'requiredAll'`,
   `'atLeastOne'`, `'atLeastOneWarning'`, or an object → content-length limits. A plain
   `validation: (Rule) => …` still works and is combined. Each shortcut also **adds a hint to the
-  description** ("Empfohlen: max. 60 Zeichen.") — the AI tools only see that, not the `custom()`
+  description** ("Empfohlen: max. 45 Zeichen.") — the AI tools only see that, not the `custom()`
   rule. A hand-written `custom()` rule on any field gets no hint: describe it in the description
   if an editor or agent would trip over it.
 - **Required subfields of an object field** —
