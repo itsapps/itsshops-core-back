@@ -2,7 +2,9 @@ import { BlockDefinition, defineField, FieldDefinition, Rule, type TypeReference
 
 import { createFieldTranslators } from '../localization/fieldTranslators'
 import { CoreFactory, FieldFactory, FieldTranslators, I18nRuleShortcut, ITSContext } from '../types'
+import { isAiTranslatable, withTranslateAction } from './aiTranslate'
 import { i18nValidators } from './validation'
+import { appendHint, describeI18nRules, languageName } from './validationHints'
 
 const SANITY_INTERNAL_TYPES = ['block', 'string', 'number', 'boolean', 'image', 'file', 'date']
 
@@ -31,9 +33,14 @@ export const createFieldFactory = (
   const { config, t } = ctx
   const defaultLocale = config.localization.defaultLocale
   const allLocales = config.localization.fieldLocales
+  const localeName = languageName(ctx.locale, defaultLocale)
+  const translatableDeps = {
+    localizedFieldTypes: config.localization.localizedFieldTypes,
+    getSchema: ctx.featureRegistry.getSchema,
+  }
 
   const runShortcut = (shortcut: I18nRuleShortcut, rule: Rule, fieldName: string) => {
-    const vCtx = { t: t.default, fieldName }
+    const vCtx = { t: t.default, fieldName, localeName }
     switch (shortcut) {
       case 'requiredDefault':
         return i18nValidators.requiredDefault(defaultLocale, true, vCtx)(rule)
@@ -53,12 +60,22 @@ export const createFieldFactory = (
 
   return (fieldName, type = 'string', overrides = {}) => {
     let { to, of } = overrides
-    const { i18n, validation, ...rest } = overrides
+    // Everything the factory builds itself is taken out of `rest`, so spreading `rest` can't
+    // overwrite it.
+    const {
+      i18n,
+      validation,
+      description: explicitDescription,
+      options: explicitOptions,
+      ...rest
+    } = overrides
+    let options = explicitOptions as Record<string, any> | undefined
+    const items: I18nRuleShortcut[] = i18n ? ([] as I18nRuleShortcut[]).concat(i18n) : []
 
     if (type === 'reference' && Array.isArray(to)) {
       to = to.filter((tRef) => isValidRef(ctx, namespace, (tRef as TypeReference).type, fieldName))
       if (to.some((tRef) => isNoCreate(ctx, (tRef as TypeReference).type))) {
-        rest.options = { ...(rest.options as object), disableNew: true }
+        options = { ...options, disableNew: true }
       }
     }
 
@@ -101,8 +118,8 @@ export const createFieldFactory = (
 
     // Translated titles for option lists — on string fields and on arrays of strings (checkbox
     // lists); without a title Sanity treats each `{ value }` entry as an (invalid) object item.
-    if ((type === 'string' || type === 'array') && rest.options) {
-      const ops = rest.options as any
+    if ((type === 'string' || type === 'array') && options) {
+      const ops = options
       if (ops.list && Array.isArray(ops.list)) {
         ops.list.forEach((option: { title?: string; value: string }) => {
           option.title = option.title || fieldTranslators.option({ fieldName, value: option.value })
@@ -113,30 +130,31 @@ export const createFieldFactory = (
     const title =
       rest.title ||
       fieldTranslators.default({ fieldGroup: 'fields', fieldName, attribute: 'title' })
-    const description =
-      rest.description ||
-      fieldTranslators.strict({ fieldGroup: 'fields', fieldName, attribute: 'description' })
+    // Sanity's AI tools don't see `custom()` rules — name them in the description.
+    const description = appendHint(
+      (explicitDescription as string | undefined) ||
+        fieldTranslators.strict({ fieldGroup: 'fields', fieldName, attribute: 'description' }),
+      describeI18nRules(items, { t: t.default, localeName }),
+    )
 
-    const isTranslatableI18nField = type === 'i18nString' || type === 'i18nText'
+    options = withTranslateAction(options, isAiTranslatable(type, translatableDeps))
+
     return defineField({
       name: fieldName,
       type: ctx.i18nFieldTypes[type] || type,
       title,
       ...(description && { description }),
-      ...(isTranslatableI18nField && { options: { aiAssist: { translateAction: true } } }),
       validation: (rule: Rule) => {
         const rules: any[] = []
-        if (i18n) {
-          const items = Array.isArray(i18n) ? i18n : [i18n]
-          items.forEach((s) => {
-            const r = runShortcut(s, rule, fieldName)
-            if (r) rules.push(r)
-          })
-        }
+        items.forEach((s) => {
+          const r = runShortcut(s, rule, fieldName)
+          if (r) rules.push(r)
+        })
         if (typeof validation === 'function') rules.push(validation(rule))
         return rules.length ? rules : undefined
       },
       ...rest,
+      ...(options && { options }),
       ...(to && { to }),
       ...(of && { of }),
     })

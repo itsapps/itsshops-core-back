@@ -29,12 +29,12 @@ export const createTranslator = (config: TranslatorConfig): TranslatorFn => {
     de: {
       schema: flattenAndMerge(fieldsDe, config.overrides?.fields?.de || {}),
       structure: flattenAndMerge(structureDe, config.overrides?.structure?.de || {}),
-      components: flattenAndMerge(componentsDe, config.overrides?.structure?.de || {}),
+      components: flattenAndMerge(componentsDe, config.overrides?.components?.de || {}),
     },
     en: {
       schema: flattenAndMerge(fieldsEn, config.overrides?.fields?.en || {}),
       structure: flattenAndMerge(structureEn, config.overrides?.structure?.en || {}),
-      components: flattenAndMerge(componentsEn, config.overrides?.structure?.en || {}),
+      components: flattenAndMerge(componentsEn, config.overrides?.components?.en || {}),
     },
   }
 

@@ -63,12 +63,7 @@ export const itsshopsPlugin = definePlugin<ITSContext>((context) => {
       ...getTranslationPackage(context.locale),
       assist({
         translate: {
-          // styleguide: [
-          //   'Rules:',
-          //   '1. If a field value is a URL (starts with "http://" or "https://"), set the translation to an empty string. Do not copy the URL.',
-          //   '2. If the German source text is already written in English, set the translation to an empty string. Do not copy or rephrase it.',
-          //   '3. For testing: append "!" to every non-empty translated text.',
-          // ].join('\n'),
+          styleguide: context.config.localization.assistStyleguide,
           field: {
             documentTypes: assistDocTypes,
             languages: context.config.localization.fieldLanguages,

@@ -104,6 +104,11 @@ export interface I18nConfig {
   structureTranslationOverrides?: Record<string, any>
   translationOverrides?: Record<string, any>
   localizedFieldTypes?: string[]
+  /**
+   * Extra rules for AI Assist's field translation (terms, names, tone), appended to core's rules.
+   * Core + this together may not exceed 2000 characters (Assist's limit).
+   */
+  assistStyleguide?: string
 }
 
 export interface ITSi18nConfig {
@@ -113,6 +118,8 @@ export interface ITSi18nConfig {
   fieldLocales: string[]
   defaultLocale: string
   localizedFieldTypes: string[]
+  /** Core translation rules + `i18n.assistStyleguide`, passed to `assist()`. */
+  assistStyleguide: string
   overrides: {
     fields: Record<string, any>
     structure: Record<string, any>

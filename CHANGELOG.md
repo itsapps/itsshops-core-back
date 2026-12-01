@@ -4,6 +4,31 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## 8.3.0
+
+- **Field descriptions name their i18n rules:** every field with an `i18n` rule gets a generated
+  sentence in its description ("Empfohlen: max. 45 Zeichen.", "Pflicht in mindestens einer
+  Sprache.", "Pflicht in Deutsch."). Sanity's AI tools (Content Agent, MCP, AI Assist) don't see
+  the rules themselves, only the description. The Content Agent sees them after the schema is
+  registered again (deployed Studio opened once / `npx sanity deploy --external`).
+- **Meta title: recommended max. 45 characters** (was 60). core-front renders the `<title>` as
+  "Meta title - Site title", and search engines cut the whole title at roughly 60 characters.
+  Still a warning only. Share title stays at 60 (no suffix), descriptions at 155.
+- **AI translate button on every text-like i18n field** (`i18nString`, `i18nText` and custom
+  localized types like rich text) — not on slug, url, image or file types. Opt out per field with
+  `options: { aiAssist: { translateAction: false } }`. Custom `options` on an `i18nString` /
+  `i18nText` no longer remove the button.
+- **AI translation styleguide:** core rules (keep URLs, e-mails, phone numbers, proper names; leave
+  text already in the target language; keep formatting). New optional `i18n.assistStyleguide`
+  adds shop terms; core + shop together max. 2000 characters (the Studio fails to start with a
+  clear error otherwise).
+- **Fixes:** the `requiredDefault` / `requiredAll` errors showed the raw key
+  ("validation.requiredDefault") — now "Pflicht in Deutsch" / "Fehlt in: en";
+  `i18n.translationOverrides` is now applied to component strings (was ignored, and
+  `structureTranslationOverrides` leaked into them).
+- **Upgrading:** nothing required. A manual `options: { aiAssist: { translateAction: true } }` can
+  go.
+
 ## 8.2.0
 
 Pair with core-front 7.2.0 (N.V. sorting, `itsshops sanity vinofact-vintages`).
