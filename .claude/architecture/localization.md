@@ -123,7 +123,10 @@ No button for `slug`, `url`, `cropImage`, `baseImage` (`NON_TRANSLATABLE_I18N`) 
 `type: 'file'` / `'image'` schema (e.g. `pdfFile`). Opt out per field with
 `options: { aiAssist: { translateAction: false } }` — an explicit `aiAssist.translateAction` wins,
 other `options` (e.g. `list`) and `aiAssist` keys are kept. A manual `translateAction: true` is
-redundant now.
+redundant now. Checked in a Studio (2026-12-01): portable text with footnote annotations, links,
+decorators and inline objects translates without losing them; the styleguide keeps URLs and
+proper names. AI Assist translation needs a paid Sanity plan (Growth and up) — on the free plan
+the button can't run.
 
 It's powered by `@sanity/assist` (configured in `src/index.ts` for the enabled doc types —
 customer documents included — × `fieldLanguages`): it fills the other locales of an
