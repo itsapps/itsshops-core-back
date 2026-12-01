@@ -507,7 +507,7 @@ export default {
         title: 'Vintage',
         // Only with `shop.vinofact` (the field is read-only there)
         vinofactDescription:
-          'Comes from Vinofact. Correct it there, then re-pick the wine or run `itsshops sanity vinofact-vintages`.',
+          'Comes from Vinofact. Correct it there, then pick the wine here again.',
       },
     },
   },
@@ -736,7 +736,7 @@ export default {
       showNonVintage: {
         title: 'Label non-vintage wines as "N.V."',
         description:
-          'Wines marked as non-vintage in Vinofact get "N.V." as their vintage (in the shop, the URL and on invoices). Off: they have no vintage. Applies when a wine is picked; `itsshops sanity vinofact-vintages` updates existing variants.',
+          'Wines marked as non-vintage in Vinofact get "N.V." as their vintage (in the shop, the URL and on invoices). Off: they have no vintage. Applies to wines picked from now on. Existing variants change only once their wine is picked again.',
       },
       stockThreshold: {
         title: 'Global lower stock notification threshold',

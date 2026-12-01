@@ -513,7 +513,7 @@ export default {
         title: 'Jahrgang',
         // Only with `shop.vinofact` (the field is read-only there)
         vinofactDescription:
-          'Kommt aus Vinofact. Dort korrigieren, dann den Wein neu auswählen oder `itsshops sanity vinofact-vintages` ausführen.',
+          'Kommt aus Vinofact. Dort korrigieren und danach den Wein hier neu auswählen.',
       },
     },
   },
@@ -744,7 +744,7 @@ export default {
       showNonVintage: {
         title: 'Jahrgangslose Weine als „N.V.“ kennzeichnen',
         description:
-          'Weine, die in Vinofact als jahrgangslos markiert sind, bekommen „N.V.“ als Jahrgang (im Shop, in der URL und auf Rechnungen). Aus: sie haben keinen Jahrgang. Wirkt beim Auswählen eines Weins; bestehende Varianten aktualisiert `itsshops sanity vinofact-vintages`.',
+          'Weine, die in Vinofact als jahrgangslos markiert sind, bekommen „N.V.“ als Jahrgang (im Shop, in der URL und auf Rechnungen). Aus: sie haben keinen Jahrgang. Gilt für Weine, die ab jetzt ausgewählt werden. Bestehende Varianten ändern sich erst, wenn der Wein dort neu ausgewählt wird.',
       },
       stockThreshold: {
         title: 'Allgemeines unteres Limit für Benachrichtigungen über den Lagerbestand',
