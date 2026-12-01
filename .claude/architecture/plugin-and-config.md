@@ -91,7 +91,7 @@ customer `ItsshopsConfig` into the internal `CoreBackConfig` that the whole plug
   `{ enabled, importBottleImages? }`, resolved field by field (`ResolvedVinofactConfig`, both
   default `false`). `importBottleImages` only sets the Product Manager's bottle-image checkbox
   default (public config, fine in `sanity.config.ts`)
-- `i18n` — `{ ui?, fields?, defaultLocale?, localizedFieldTypes?, fieldTranslationOverrides?, structureTranslationOverrides?, translationOverrides? }` (see [localization.md](localization.md))
+- `i18n` — `{ ui?, fields?, defaultLocale?, localizedFieldTypes?, fieldTranslationOverrides?, structureTranslationOverrides?, translationOverrides?, assistStyleguide? }` (see [localization.md](localization.md))
 - `documents` / `objects` — extra schemas (`ITSDocumentDefinition[]` / `ITSObjectDefinition[]`)
 - `schemaExtensions` — per-schema field/group/preview/icon additions (see [schema-authoring.md](schema-authoring.md))
 - `structure` — desk manifest overrides (see [studio-structure.md](studio-structure.md))

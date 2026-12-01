@@ -8,7 +8,7 @@ file that matches the task. `.claude/` is loaded on demand; this file is the alw
 | Plugin wiring, workspaces, config mapping (`ItsshopsConfig`/`mapConfig`), feature registry | `.claude/architecture/plugin-and-config.md` |
 | Schemas (documents, objects, modules) overview | `.claude/architecture/schemas.md` |
 | Authoring/extending schemas — field factory `f`, builders, feature-aware refs, i18n validation | `.claude/architecture/schema-authoring.md` |
-| Translation — field label auto-translation, i18n fields + AI translate, UI languages, overrides | `.claude/architecture/localization.md` |
+| Translation — field label auto-translation, i18n fields + AI translate (button rule, styleguide), i18n rule hints in field descriptions, UI languages, overrides | `.claude/architecture/localization.md` |
 | Studio desk structure + how consumers reorder/rename/hide/extend it | `.claude/architecture/studio-structure.md` |
 | Custom studio components, `useITSContext`, tools, document actions, Product Manager, variant reference picker | `.claude/architecture/studio-components.md` |
 | Importing/exporting datasets, schema extract & typegen | `.claude/workflows/datasets.md` |
