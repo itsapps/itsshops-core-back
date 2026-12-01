@@ -87,6 +87,10 @@ Schema/document title & description also auto-resolve from the `schema` namespac
   (e.g. `validation.companyDetailsRecommended`).
 - **Feature-conditional rules** — pick the rule at build time, e.g.
   `validation: (rule) => (ctx.featureRegistry.isFeatureEnabled('shop') ? rule.required() : rule)`.
+- **Conditional `readOnly` must not rely on `parent` alone.** Sanity's field "Paste" resolves a
+  callback with `parent: null` (`document` is set), so `({ parent }) => !!parent?.x` lets a paste
+  through. Read the value via `document` as a fallback (e.g. `wine.vintage`:
+  `parent ?? document?.wine`). A constant `readOnly: true` / `!ctx.config.isDev` is safe.
 
 `createFactory` also returns `factory.reference(name, options)` (feature-filtered reference with
 auto label) and `factory.fieldTranslators`.

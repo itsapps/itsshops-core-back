@@ -34,8 +34,8 @@ both).
 
 **Wine vintage (`wine.vintage`, string) + non-vintage wines:** without `shop.vinofact` the editor
 types it. With `shop.vinofact` it is `readOnly` while the object has a `vinofactWineId` (description
-says: correct it in VinoFact, then re-pick or run core-front's `itsshops sanity vinofact-vintages`)
-and is written only from VinoFact through `utils/vintage.ts` `vintageFromVinofact(wine,
+says: correct it in VinoFact, then re-pick the wine; editors never see the CLI, core-front's
+`itsshops sanity vinofact-vintages` is a roll-out tool) and is written only from VinoFact through `utils/vintage.ts` `vintageFromVinofact(wine,
 { showNonVintage })`: VinoFact `nonVintage` → `"N.V."` with the switch on, unset with it off (it beats
 `year`, which VinoFact defaults to 2022); otherwise the `year`, or unset. The switch is
 `shopSettings.showNonVintage` (group `vinofact`, only with `shop.vinofact`, default off) — read from

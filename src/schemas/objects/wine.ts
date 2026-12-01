@@ -30,7 +30,11 @@ export const wine: ITSSchemaDefinition = {
         // there, so the Studio always shows VinoFact + the shop's N.V. switch.
         vinofactEnabled
           ? f('vintage', 'string', {
-              readOnly: ({ parent }) => !!(parent as { vinofactWineId?: string })?.vinofactWineId,
+              // Field paste resolves readOnly with `parent: null`, so also read the variant's
+              // `wine` from the document (the only place this object is used).
+              readOnly: ({ parent, document }) =>
+                !!((parent ?? document?.wine) as { vinofactWineId?: string } | undefined)
+                  ?.vinofactWineId,
               description: ctx.t.default('wine.fields.vintage.vinofactDescription'),
             })
           : f('vintage', 'string'),
