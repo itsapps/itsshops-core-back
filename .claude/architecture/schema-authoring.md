@@ -58,7 +58,9 @@ Schema/document title & description also auto-resolve from the `schema` namespac
   and reference it (`of: [{ type: 'column' }]`); the stored `_type` stays the same.
   Fields that core builders add to many types (`disabled`, `theme`, link fields) carry global labels.
 - **i18n type mapping** — `type: 'i18nString'` → `internationalizedArrayString` via
-  `ctx.i18nFieldTypes`; `i18nString`/`i18nText` also get the AI translate action.
+  `ctx.i18nFieldTypes`; every text-like i18n type (not slug/url/image/file) also gets the AI
+  translate action — opt out with `options: { aiAssist: { translateAction: false } }`
+  ([localization.md](localization.md) → "AI translate").
 - **Feature-aware references** — for `reference` and `array`-of-reference, `to` targets are filtered
   to feature-enabled schema types (disabled types are dropped; if the only target is disabled the
   field/array item is removed), and `disableNew` is set when a target doc has `allowCreate === false`.
@@ -78,7 +80,10 @@ Schema/document title & description also auto-resolve from the `schema` namespac
   `src/utils/validation.ts` (`i18nValidators`):
   `'requiredDefault'` (require default locale), `'requiredDefaultWarning'`, `'requiredAll'`,
   `'atLeastOne'`, `'atLeastOneWarning'`, or an object → content-length limits. A plain
-  `validation: (Rule) => …` still works and is combined.
+  `validation: (Rule) => …` still works and is combined. Each shortcut also **adds a hint to the
+  description** ("Empfohlen: max. 60 Zeichen.") — the AI tools only see that, not the `custom()`
+  rule. A hand-written `custom()` rule on any field gets no hint: describe it in the description
+  if an editor or agent would trip over it.
 - **Required subfields of an object field** —
   `requiredSubfields(fields, ctx.t.default, { warning?, message? })` (`src/utils/validation.ts`)
   marks each missing subfield on its own input; nested subfields via dot paths (`'address.zip'`);

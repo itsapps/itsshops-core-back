@@ -115,15 +115,39 @@ export const pdfFile: ITSFileDefinition = {
 Don't name one `file` (collides with Sanity's built-in). `accept` only filters the studio picker —
 API uploads aren't checked. Frontend projection: `field[]{ language, "value": value.asset->url }`.
 
-⚠️ Caveat: the field factory only auto-enables the **AI translate** action for `i18nString` /
-`i18nText`. Custom localized types are per-locale editable but won't get the AI "translate" button
-unless you add `options.aiAssist.translateAction` yourself.
-
 ### AI translate
-For `i18nString` / `i18nText` the factory sets `options.aiAssist.translateAction: true`, which
-surfaces the AI "translate" button. It's powered by `@sanity/assist` (configured in `src/index.ts`
-for the enabled doc types × `fieldLanguages`). That's the auto-translate editors see — it fills the
-other locales of an internationalized-array field from the default-locale value.
+The field factory merges `options.aiAssist.translateAction: true` into **every `i18n<Type>` field
+whose inner type is text** (`src/utils/aiTranslate.ts`: `isAiTranslatable` / `withTranslateAction`)
+— `i18nString`, `i18nText` and custom localized types such as a rich-text `i18nStandardContent`.
+No button for `slug`, `url`, `cropImage`, `baseImage` (`NON_TRANSLATABLE_I18N`) or a registered
+`type: 'file'` / `'image'` schema (e.g. `pdfFile`). Opt out per field with
+`options: { aiAssist: { translateAction: false } }` — an explicit `aiAssist.translateAction` wins,
+other `options` (e.g. `list`) and `aiAssist` keys are kept. A manual `translateAction: true` is
+redundant now.
+
+It's powered by `@sanity/assist` (configured in `src/index.ts` for the enabled doc types —
+customer documents included — × `fieldLanguages`): it fills the other locales of an
+internationalized-array field from the default-locale value.
+
+**Styleguide** (`src/config/assist.ts`): core's short rules (`CORE_ASSIST_STYLEGUIDE`: keep URLs,
+e-mails, phone numbers and proper names; return text already in the target language unchanged;
+keep formatting/links/line breaks) + the customer's `i18n.assistStyleguide` (terms, names; ignored
+with `settings.ignoreExtensions`), joined in `mapConfig` → `localization.assistStyleguide` →
+`assist({ translate: { styleguide } })`. Assist throws on Studio startup above 2000 characters, so
+`buildAssistStyleguide` throws first with the characters left for `i18n.assistStyleguide`.
+An editor-maintained styleguide in the dataset (Assist ≥ 4.1 takes an async function) is a possible
+follow-up; the config option would stay as its default.
+
+### Validation hints in descriptions
+Sanity's AI tools (Content Agent, MCP, AI Assist) read the schema manifest, which **drops
+`custom()` rules** — and every i18n rule is `custom()` (an i18n value is an array, so built-in
+`max()` would count entries). So the factory appends one sentence per `overrides.i18n` rule to the
+field description (`src/utils/validationHints.ts`, keys `validation.hints.*`), e.g. "Titel für
+Suchmaschinen und Browser. Empfohlen: max. 60 Zeichen." `requiredDefault` names the default
+locale's language in the Studio language (`Intl.DisplayNames`: "Pflicht in Deutsch" / "Required in
+German") — also in its error message. No opt-out. Plain (non-i18n) fields get no hint: their
+built-in rules are in the manifest. The Content Agent sees a change only after the customer's
+schema is registered again (deployed Studio opened once; self-hosted `npx sanity deploy --external`).
 
 ### Reading values back (`src/localization/localizers.ts`)
 `createI18nHelpers(locale, baseLocale)` → `ctx.localizer`:
@@ -176,8 +200,6 @@ field languages.
 - `i18n.structureTranslationOverrides` → `structure` ns
 - `i18n.translationOverrides` → `components` ns
 - `i18n.localizedFieldTypes` → extra i18n field types; `i18n.{ui,fields,defaultLocale}` → languages.
-
-⚠️ **Known bug** (`createTranslator.ts`): the `components` resources are merged with
-`overrides.structure` (not `overrides.components`) for both locales — so `translationOverrides`
-(component strings) is currently not applied, and `structureTranslationOverrides` leaks into the
-components namespace. Verify before relying on component-string overrides.
+- `i18n.assistStyleguide` → appended to core's AI translation rules (see "AI translate").
+- The description hints are ordinary `schema` keys (`validation.hints.*`) — override them via
+  `fieldTranslationOverrides` like any field text.
