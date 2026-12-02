@@ -129,7 +129,10 @@ logging in (the Sanity login protects data, not code). **Every** `SANITY_STUDIO_
 compiled in, also one no code reads any more — and `sanity build` reads `.env.production` as well
 as `.env` (seen 2026-11-15: removed credentials still in a customer's bundle via `.env.production`).
 So a leftover in either file or in the Studio's Netlify env is public. Only public values belong there (project id,
-dataset, endpoint URLs, site id). Credentials the Studio must send live in the dataset document
+dataset, endpoint URLs, site id). Variables **without** the prefix are not bundled and may hold
+credentials the CLI or build needs (e.g. `SANITY_AUTH_TOKEN`, a test token) — unless a custom
+`vite` config `define`s them into the bundle, or the `.env*` file is committed (keep `.env*` in
+`.gitignore`). Credentials the Studio must send live in the dataset document
 `secrets.itsshops` (`@sanity/studio-secrets`, keys in `src/types/secrets.ts`), entered by an
 administrator in the toolbar's Integrations dialog; a Netlify PAT is not used at all (Deploy = build
 hook). Why: `decisions/studio-secrets-in-dataset.md`.
