@@ -153,4 +153,4 @@ customer's, `tsc` fails in `sanity.config.ts` (`WorkspaceOptions[]` not assignab
 down `SanityClient` `#private`); the build still works. `preserveSymlinks` doesn't help. Fix in the
 customer's `tsconfig.json` `paths` (subpaths point at `lib/`, as `paths` ignores `exports`):
 `"sanity": ["./node_modules/sanity"]`, `"sanity/*": ["./node_modules/sanity/lib/*"]`
-(seen 2026-10-29).
+(seen 2026-10-29; the starter's backend `tsconfig.json` has it).
