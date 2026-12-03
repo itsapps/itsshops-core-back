@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { vinofactEndpoint, vinofactLocaleKey, vinofactLocaleKeys } from '../src/external/vinofact'
+import {
+  VINOFACT_API_VERSION,
+  vinofactEndpoint,
+  vinofactLocaleKey,
+  vinofactLocaleKeys,
+} from '../src/external/vinofact'
 import {
   bottleImageTargets,
   bottleImageUrl,
@@ -25,18 +30,26 @@ const entry = (language: string, value: string, _key = `k-${language}`) => ({
 })
 
 describe('vinofactEndpoint', () => {
+  it('speaks the same dated schema as core-front (2026-12-03)', () => {
+    expect(VINOFACT_API_VERSION).toBe('2026-12-03')
+  })
+
   it('uses only the origin and the dated path', () => {
     expect(vinofactEndpoint('https://www.vinofact.com/api/v1/graphql')).toBe(
-      'https://www.vinofact.com/api/graphql/v2026-11-14/',
+      `https://www.vinofact.com/api/graphql/v${VINOFACT_API_VERSION}/`,
     )
     expect(vinofactEndpoint('http://192.168.178.48:8000/api/v1/graphql')).toBe(
-      'http://192.168.178.48:8000/api/graphql/v2026-11-14/',
+      `http://192.168.178.48:8000/api/graphql/v${VINOFACT_API_VERSION}/`,
     )
   })
 
   it('defaults to www.vinofact.com', () => {
-    expect(vinofactEndpoint('')).toBe('https://www.vinofact.com/api/graphql/v2026-11-14/')
-    expect(vinofactEndpoint()).toBe('https://www.vinofact.com/api/graphql/v2026-11-14/')
+    expect(vinofactEndpoint('')).toBe(
+      `https://www.vinofact.com/api/graphql/v${VINOFACT_API_VERSION}/`,
+    )
+    expect(vinofactEndpoint()).toBe(
+      `https://www.vinofact.com/api/graphql/v${VINOFACT_API_VERSION}/`,
+    )
   })
 
   it('throws on an invalid URL', () => {
