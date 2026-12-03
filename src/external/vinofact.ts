@@ -10,7 +10,7 @@ import {
  * together with core-front's constant (same date) when VinoFact releases a change either needs;
  * never to a date after that VinoFact release (a future date answers 400).
  */
-export const VINOFACT_API_VERSION = '2026-11-14'
+export const VINOFACT_API_VERSION = '2026-12-03'
 export const VINOFACT_DEFAULT_ORIGIN = 'https://www.vinofact.com'
 
 /**
@@ -23,7 +23,7 @@ export function vinofactEndpoint(endpoint?: string): string {
 }
 
 /**
- * VinoFact's `LocalizedString` fields (dated schema `v2026-11-14`). Selecting an unknown key fails
+ * VinoFact's `LocalizedString` fields (dated schema `v2026-12-03`). Selecting an unknown key fails
  * validation of the whole query, so only these may be selected. Copy the list again when bumping
  * `VINOFACT_API_VERSION`.
  */
