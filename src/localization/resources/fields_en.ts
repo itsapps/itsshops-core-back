@@ -379,6 +379,10 @@ export default {
         description:
           'Only visible in the CMS (product list, search), never in the shop. Tells same-named products apart, e.g. "Reserve (Riesling)".',
       },
+      slug: {
+        description:
+          'Optional. Replaces the title in the product page address, e.g. when two products share a name ("reserve-riesling"). Volume, vintage or options are appended automatically. A variant with its own title uses that. Changing it changes the address – old links then lead nowhere.',
+      },
       description: {
         title: 'Description',
         description:

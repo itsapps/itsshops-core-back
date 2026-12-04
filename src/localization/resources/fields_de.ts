@@ -383,6 +383,10 @@ export default {
         description:
           'Nur im CMS sichtbar (Produktliste, Suche), nie im Shop. Unterscheidet gleichnamige Produkte, z.B. „Reserve (Riesling)“.',
       },
+      slug: {
+        description:
+          'Optional. Ersetzt den Titel in der Adresse der Produktseite, z. B. wenn zwei Produkte gleich heißen („reserve-riesling“). Volumen, Jahrgang bzw. Optionen werden automatisch angehängt. Hat eine Variante einen eigenen Titel, gilt dieser. Eine Änderung ändert die Adresse – alte Links führen dann ins Leere.',
+      },
       description: {
         title: 'Beschreibung',
         description:

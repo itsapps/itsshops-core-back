@@ -4,6 +4,7 @@ import { createProductPreviewMedia } from '../../components/products/ProductPrev
 // import { CreateProductFromWines } from '../../components/products/CreateProductFromWines'
 import { ITSDocumentDefinition, ProductKind } from '../../types'
 import { INHERIT_SPECS } from '../../utils/inheritance'
+import { slugFormatWarning } from '../../utils/validation'
 
 export const product: ITSDocumentDefinition = {
   name: 'product',
@@ -24,6 +25,9 @@ export const product: ITSDocumentDefinition = {
           inheritedBy(f('title', 'i18nString', { i18n: 'atLeastOne' }), INHERIT_SPECS.title),
           // Studio only (list preview, search) — tells same-named products apart. Not projected.
           f('cmsTitle', 'string'),
+          // Optional URL base instead of the title (core-front `generateVariantSlug`); volume,
+          // vintage, options are appended there. A variant's own title still wins.
+          f('slug', 'i18nSlug', { validation: slugFormatWarning(ctx.t.default) }),
           inheritedBy(f('description', 'i18nText'), INHERIT_SPECS.description),
           f('kind', 'string', {
             options: {

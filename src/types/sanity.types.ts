@@ -1756,6 +1756,7 @@ export type Product = {
   _rev: string
   title?: InternationalizedArrayString
   cmsTitle?: string
+  slug?: InternationalizedArraySlug
   description?: InternationalizedArrayText
   kind?: 'wine' | 'physical' | 'digital' | 'bundle'
   weight?: number

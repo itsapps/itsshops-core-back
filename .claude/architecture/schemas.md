@@ -44,6 +44,10 @@ after the years. core-front keeps a copy of the rule (`src/shared/vintage.ts`). 
 vintages with `utils/variantOrder.ts` `VINTAGE_ORDER` (`(wine.vintage == "N.V.") asc, wine.vintage
 desc` — the parentheses are required) so "N.V." doesn't come before the years ("N" > "2"). Why: `decisions/vinofact-non-vintage.md`.
 
+**Product `slug`** (`i18nSlug`, optional, "URL-Name"): the base of the product page address
+instead of the title; core-front's `generateVariantSlug` appends volume/vintage/options, and a
+variant's own title still wins. For same-named products (they'd otherwise get `-2`).
+
 **Product Studio-only fields:** `product.cmsTitle` (internal name: list preview title + search,
 never projected by core-front). `product` has explicit `orderings` (title / internal name via
 `title[0].value` — the sort path can't filter by `language`).

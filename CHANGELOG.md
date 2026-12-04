@@ -4,14 +4,18 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
-## 8.3.1
+## 8.4.0
 
-Pair with core-front 7.5.0 (same VinoFact API date).
+Pair with core-front 7.5.0 (same VinoFact API date; it reads the new product `slug`).
 
+- **Product `slug` ("URL-Name", optional, per language):** replaces the title as the base of the
+  product page address, e.g. for two products with the same name. core-front appends volume,
+  vintage or options; a variant with its own title keeps using that. Unset = addresses unchanged.
 - **VinoFact API `2026-12-03`** (was `2026-11-14`), together with core-front. The Studio's
   queries (wine list, bottle images) are unchanged — the new date only changes `description`,
   which the Studio doesn't read. Locale list re-checked, unchanged.
-- **Upgrading:** nothing to change; upgrade together with core-front 7.5.0.
+- **Upgrading:** nothing to change; upgrade together with core-front 7.5.0 (an older core-front
+  ignores the product `slug`).
 
 ## 8.3.0
 
