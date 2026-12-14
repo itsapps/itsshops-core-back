@@ -156,10 +156,19 @@ export interface ItsConfigSettings {
 }
 export type ConfigSettings = Partial<ItsConfigSettings>
 
+/**
+ * Where a Studio runs. Not `production` → a banner names the environment and the dataset, so
+ * editors don't mistake a test Studio for the live one. From `SANITY_STUDIO_ENV`; unset = no banner
+ * (on `localhost` it counts as `development`).
+ */
+export type StudioEnvironment = 'production' | 'staging' | 'development'
+
 export interface ItsshopsConfig {
   projectId?: string
   dataset?: string
   workspaceName?: string
+  /** Overrides `SANITY_STUDIO_ENV`. */
+  environment?: StudioEnvironment
   workspaceIcon?: ComponentType
   settings: ConfigSettings
   i18n?: I18nConfig
@@ -185,6 +194,8 @@ export interface CoreBackConfig {
   dataset: string
   workspaceName: string
   workspaceIcon?: ComponentType
+  /** `undefined` = not set (no banner, unless on localhost — decided at runtime). */
+  environment?: StudioEnvironment
   apiVersion: string
   isDev: boolean
   settings: ItsConfigSettings

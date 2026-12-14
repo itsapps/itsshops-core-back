@@ -101,7 +101,9 @@ customer `ItsshopsConfig` into the internal `CoreBackConfig` that the whole plug
 
 **Resolution rules (`mapConfig`):**
 - precedence for ids: `config.projectId ?? SANITY_STUDIO_PROJECT`; dataset ←
-  `SANITY_STUDIO_DATASET`; workspace name ← `SANITY_STUDIO_WORKSPACE_NAME`.
+  `SANITY_STUDIO_DATASET`; workspace name ← `SANITY_STUDIO_WORKSPACE_NAME`; `environment` ←
+  `config.environment ?? SANITY_STUDIO_ENV` (unknown value → warning, unset; banner:
+  `studio-components.md`).
 - `localizedFieldTypes` = base `i18nFieldTypes` + customer additions.
 - `schemaSettings` = core defaults `deepMerge` customer. **Throws** if `shop` is enabled but
   `productKinds` is empty.

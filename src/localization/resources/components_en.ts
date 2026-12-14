@@ -713,4 +713,14 @@ export default {
       },
     },
   },
+  studioEnvironment: {
+    staging: 'Staging',
+    development: 'Development',
+    banner: 'Studio: {{environment}} · Dataset: {{dataset}}',
+  },
+  studioUpdate: {
+    title: 'A new version of the Studio is available',
+    description: 'Reload to see the changes.',
+    reload: 'Reload',
+  },
 }

@@ -6,6 +6,7 @@ import {
   ITSFeatureConfig,
   ItsshopsConfig,
   ProductKinds,
+  StudioEnvironment,
 } from '../types'
 import { deepMerge } from '../utils'
 import { buildAssistStyleguide } from './assist'
@@ -23,6 +24,18 @@ const allowedDocumentReferenceTypes: AllowedDocumentReferenceTypes = [
 ]
 const allowedProductKinds: ProductKinds = ['wine', 'physical', 'digital', 'bundle']
 
+const studioEnvironments: StudioEnvironment[] = ['production', 'staging', 'development']
+const parseEnvironment = (value: string | undefined): StudioEnvironment | undefined => {
+  const v = value?.trim().toLowerCase()
+  if (!v) return undefined
+  if (studioEnvironments.includes(v as StudioEnvironment)) return v as StudioEnvironment
+  // eslint-disable-next-line no-console
+  console.warn(
+    `[itsshops] SANITY_STUDIO_ENV "${value}" unknown — use ${studioEnvironments.join(', ')}`,
+  )
+  return undefined
+}
+
 // eslint-disable-next-line complexity
 export const mapConfig = (config: ItsshopsConfig): CoreBackConfig => {
   const isDev = config.settings.isDev || false
@@ -31,6 +44,7 @@ export const mapConfig = (config: ItsshopsConfig): CoreBackConfig => {
   const projectId = config.projectId ?? process.env.SANITY_STUDIO_PROJECT ?? ''
   const dataset = config.dataset ?? process.env.SANITY_STUDIO_DATASET ?? ''
   const workspaceName = config.workspaceName ?? process.env.SANITY_STUDIO_WORKSPACE_NAME ?? ''
+  const environment = config.environment ?? parseEnvironment(process.env.SANITY_STUDIO_ENV)
 
   const { uiLanguages, fieldLanguages, uiLocales, fieldLocales } = getLanguages(config.i18n)
   const defaultLocale = config.i18n?.defaultLocale || uiLocales?.[0] || 'en'
@@ -95,6 +109,7 @@ export const mapConfig = (config: ItsshopsConfig): CoreBackConfig => {
     projectId,
     dataset,
     workspaceName,
+    environment,
     workspaceIcon: config.workspaceIcon,
     isDev,
     settings: {

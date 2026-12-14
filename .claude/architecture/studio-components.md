@@ -5,7 +5,26 @@ Where the plugin injects React into the studio, and the shared context those com
 ## Context: the "god hook" (`src/context/`)
 
 `ITSStudioWrapper(ctx)` (`ITSStudioWrapper.tsx`) is registered as the studio `layout` component in
-`src/index.ts`. It wraps the studio in `@sanity/ui` `ThemeProvider` + `ITSCoreProvider`.
+`src/index.ts`. It wraps the studio in `@sanity/ui` `ThemeProvider` + `ITSCoreProvider`, and
+inside them the Studio chrome (`src/components/studio/`; pure helpers in `studioChrome.ts`, tested
+in `tests/studioChrome.test.ts`):
+- **Environment banner** (`EnvironmentBanner.tsx`): outside production a strip above the Studio,
+  "Studio: Staging · Dataset: development" (`componentT` `studioEnvironment.*`; tone caution =
+  staging, suggest = development — the text carries the meaning). Environment from
+  `config.environment` ← `SANITY_STUDIO_ENV` (`production` | `staging` | `development`, set per
+  Studio site). Unset = no banner, except on `localhost`/`127.0.0.1` (`sanity dev`), which counts as
+  development. Not derived from the dataset: a staging Studio may use any dataset. The layout is a
+  column flex (banner + the default layout in a `minHeight: 0` flex item) so the Studio still fits
+  the viewport. Tab/workspace titles need no code: put the environment into
+  `SANITY_STUDIO_WORKSPACE_NAME` of that site (e.g. "<Shop> (Staging)").
+- **Update notice** (`useStudioUpdateNotice.tsx`): an open tab keeps the code it loaded with. When
+  the tab becomes visible or the window focused again (switching apps fires no
+  `visibilitychange`) and every 5 minutes, the hook fetches the current URL (SPA fallback
+  → `index.html`, `cache: 'no-store'`) and compares its entry bundle `/static/sanity-<hash>.js`
+  (content-hashed by `sanity build`) with the tab's own. On a difference: one lasting info toast
+  (`studioUpdate.*`) with a "Neu laden" button — no automatic reload (an editor may be in a dialog).
+  No build id or `version.json` needed. Without such a script (`sanity dev`) the check is off. If a
+  Sanity release renames the entry bundle, the check silently stops (test: `studioChrome.test.ts`).
 
 `ITSCoreProvider` (`ITSCoreProvider.tsx`) exposes everything via **`useITSContext()`** — the hook
 every custom component uses. It augments the per-locale `ITSContext` with runtime extras:
