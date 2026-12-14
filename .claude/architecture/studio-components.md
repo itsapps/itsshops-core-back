@@ -25,6 +25,7 @@ in `tests/studioChrome.test.ts`):
   (`studioUpdate.*`) with a "Neu laden" button — no automatic reload (an editor may be in a dialog).
   No build id or `version.json` needed. Without such a script (`sanity dev`) the check is off. If a
   Sanity release renames the entry bundle, the check silently stops (test: `studioChrome.test.ts`).
+  Why both work this way: `decisions/studio-update-notice-by-bundle-hash.md`.
 
 `ITSCoreProvider` (`ITSCoreProvider.tsx`) exposes everything via **`useITSContext()`** — the hook
 every custom component uses. It augments the per-locale `ITSContext` with runtime extras:

@@ -35,3 +35,6 @@ that future-you would otherwise re-litigate.
 - [vinofact-non-vintage.md](vinofact-non-vintage.md) — VinoFact `nonVintage` → literal `"N.V."` in
   `wine.vintage` behind a per-shop switch (default off); vintage read-only for VinoFact wines,
   `hide_vintage` ignored, new N.V. bottlings are switched not added, no redirects.
+- [studio-update-notice-by-bundle-hash.md](studio-update-notice-by-bundle-hash.md) — the update
+  toast compares the content-hashed entry bundle with the live `index.html` (no build id /
+  `version.json`); the environment banner comes from `SANITY_STUDIO_ENV`, not the dataset.
