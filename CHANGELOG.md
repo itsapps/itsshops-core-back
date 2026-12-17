@@ -4,20 +4,6 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
-## Unreleased
-
-- **Environment banner:** a Studio with `SANITY_STUDIO_ENV=staging` or `development` shows a strip
-  above everything: "Studio: Staging · Dataset: development". `production` or unset: no banner
-  (a local `sanity dev` on `localhost` counts as development). Option `environment` in
-  `ItsshopsConfig` overrides the env var.
-- **Update notice:** after a new Studio deploy, open tabs show a lasting toast "Neue Version des
-  Studios verfügbar" with a reload button (checked when the tab or window gets back into view and
-  every 5 minutes; no automatic reload).
-- **Upgrading:** set `SANITY_STUDIO_ENV` in each non-production Studio's Netlify env (e.g.
-  `staging`), optionally `production` on the live one; put the environment into
-  `SANITY_STUDIO_WORKSPACE_NAME` there too if the tab title should show it. The update notice needs
-  nothing.
-
 ## 8.4.0
 
 Pair with core-front 7.5.0 (same VinoFact API date; it reads the new product `slug`).
@@ -28,8 +14,19 @@ Pair with core-front 7.5.0 (same VinoFact API date; it reads the new product `sl
 - **VinoFact API `2026-12-03`** (was `2026-11-14`), together with core-front. The Studio's
   queries (wine list, bottle images) are unchanged — the new date only changes `description`,
   which the Studio doesn't read. Locale list re-checked, unchanged.
-- **Upgrading:** nothing to change; upgrade together with core-front 7.5.0 (an older core-front
-  ignores the product `slug`).
+- **Environment banner:** a Studio with `SANITY_STUDIO_ENV=staging` or `development` shows a strip
+  above everything: "Studio: Staging · Dataset: development". `production` or unset: no banner
+  (a local `sanity dev` on `localhost` counts as development). Option `environment` in
+  `ItsshopsConfig` overrides the env var.
+- **Update notice:** after a new Studio deploy, open tabs show a lasting toast "Neue Version des
+  Studios verfügbar" with a reload button (checked when the tab or window gets back into view and
+  every 5 minutes; no automatic reload).
+- **Upgrading:**
+  - Upgrade together with core-front 7.5.0 (an older core-front ignores the product `slug`).
+  - Environment banner: set `SANITY_STUDIO_ENV` in each non-production Studio's Netlify env (e.g.
+    `staging`), optionally `production` on the live one; put the environment into
+    `SANITY_STUDIO_WORKSPACE_NAME` there too if the tab title should show it. The update notice needs
+    nothing.
 
 ## 8.3.0
 
