@@ -38,6 +38,6 @@ name and — for the tax-country preview — the flag were read.
 - Order addresses (`addressStrict`, billing + shipping) moved to `allCountryOptions`: a store-pickup
   order's billing address may come from any country. The checkout still limits the shipping address
   to the tax countries, so "delivery stays restricted" holds.
-- Billing address in the checkout: decided on 2026-11-28 to offer every country on delivery too and
-  to require the wallet billing address in express checkout. It is a core-front-only change, see
-  handbook `plans/billing-address-all-countries.md`.
+- Billing address in the checkout: every country on delivery too, and express checkout requires
+  the wallet billing address (decided 2026-11-28) — done in core-front 7.5.1 (a core-front-only
+  change; core-back already allowed every country).

@@ -63,8 +63,8 @@ Defined in `src/types/context.ts`.
   every country (registration, interest form). Also the order addresses (`addressStrict`, billing +
   shipping, since 7.0.1): a pickup order's billing address may come from anywhere, and the checkout
   already limits the shipping address to the tax countries.
-- Open: the checkout billing address on delivery could take every country too (VAT follows the
-  delivery country) — handbook `plans/billing-address-all-countries.md`.
+- The checkout billing address takes every country on delivery too (VAT follows the delivery
+  country) — done in core-front 7.5.1.
 
 ## Feature registry (`src/config/features.ts`)
 
