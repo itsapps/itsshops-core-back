@@ -138,7 +138,19 @@ const resolveItem = (
     }
     // document
     default: {
-      return S.documentTypeListItem(item.id).title(title).icon(item.icon)
+      if (!item.filter) return S.documentTypeListItem(item.id).title(title).icon(item.icon)
+      // documentTypeList keeps the type's orderings, menu and templates; only the filter changes.
+      return S.listItem()
+        .id(item.id)
+        .title(title)
+        .icon(item.icon)
+        .schemaType(item.id)
+        .child(
+          S.documentTypeList(item.id)
+            .title(title)
+            .filter(`_type == $type && (${item.filter})`)
+            .params({ type: item.id }),
+        )
     }
   }
 }

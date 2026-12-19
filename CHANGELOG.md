@@ -9,7 +9,9 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
 - **Customer templates:** new optional `templates` in `ItsshopsConfig` — initial-value templates
   appended to core's, title from the `schema` translations (`templates.<id>`). For a filtered desk
   list whose "+" creates a document with the filter field preset (e.g. a page kind).
-- **Upgrading:** nothing to change; without `templates` the Studio is unchanged.
+- **Filtered type lists:** a `document` item in `structure` takes an optional `filter` (GROQ
+  condition, ANDed with the type), e.g. to leave out documents that have a list of their own.
+- **Upgrading:** nothing to change; without `templates` / `filter` the Studio is unchanged.
 
 ## 8.4.0
 

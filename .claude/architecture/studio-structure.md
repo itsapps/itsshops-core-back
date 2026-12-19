@@ -24,7 +24,7 @@ Document items are resolved from the feature registry via `fromRegistry(ctx, id)
 
 ## Item types (`ITSStructureItem`)
 
-`group` (has `children`), `document`, `singleton` (edits a fixed id), `divider`, `custom`
+`group` (has `children`), `document` (optional `filter`: extra GROQ condition), `singleton` (edits a fixed id), `divider`, `custom`
 (`component: (S, context, ctx) => ListItem`). Every item may carry:
 - `feature` — hidden unless that feature key is enabled
 - `hidden` — hidden outside dev
@@ -69,6 +69,10 @@ structure: [
 - **Rename** → override `title` (or use `structureTranslationOverrides` in `i18n`).
 - **Hide** → `{ id, hidden: true }` (visible in dev), or disable its feature.
 - **Change icon** → `{ id, icon }`, or `schemaExtensions[id].icon` for the document itself.
+- **Filter a type's list** → `{ id, filter: '<GROQ condition>' }` on a `document` item (ANDed with
+  `_type == $type`; the list keeps the type's orderings, menu and templates). E.g. pages minus the
+  ones a custom list shows: `{ id: 'website', children: [{ type: 'document', id: 'page', filter:
+  'coalesce(pageKind, "standard") != "event"' }] }`.
 - **Extend** → add items/groups/custom panes with new ids.
 - **Filtered list that creates pre-filled documents** → a `custom` item with an
   `S.documentList().filter(…).initialValueTemplates([S.initialValueTemplateItem('<id>')])` and the

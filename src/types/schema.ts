@@ -128,6 +128,11 @@ export interface ITSStructureItem {
   feature?: ITSFeatureKey
   children?: ITSStructureItem[]
   component?: ITSStructureComponent
+  /**
+   * `document` items only: extra GROQ condition for the list (ANDed with the type), e.g.
+   * `'pageKind != "event"'` when some documents of the type get a list of their own.
+   */
+  filter?: string
   // Positioning logic:
   position?: {
     anchor?: 'top' | 'bottom' | string
