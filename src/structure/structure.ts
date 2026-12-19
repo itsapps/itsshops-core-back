@@ -142,10 +142,23 @@ const resolveItem = (
         return S.documentTypeListItem(item.id).title(title).icon(item.icon)
       }
       // documentTypeList keeps the type's orderings and menu; only filter/templates change.
-      let list = S.documentTypeList(item.id).title(title)
+      const templates = item.templates
+      let list = S.documentTypeList(item.id)
+        .title(title)
+        .apiVersion(ctx.config.apiVersion)
+        // A custom filter drops Sanity's intent handler for the type; its fallback only works on
+        // the desk's first two levels, so a new document of the type would open in the fallback
+        // editor. Take edits of the type, and creates of our templates (all without `templates`).
+        .canHandleIntent((intent, params) =>
+          params.type !== item.id
+            ? false
+            : intent === 'create'
+              ? !params.template || !templates || templates.includes(params.template)
+              : intent === 'edit',
+        )
       if (item.filter) list = list.filter(`_type == $type && (${item.filter})`).params({ type: item.id })
       // Last: every later builder call re-infers the templates from the type (Sanity).
-      if (item.templates) list = list.initialValueTemplates(item.templates.map((id) => S.initialValueTemplateItem(id)))
+      if (templates) list = list.initialValueTemplates(templates.map((id) => S.initialValueTemplateItem(id)))
       return S.listItem().id(item.id).title(title).icon(item.icon).schemaType(item.id).child(list)
     }
   }

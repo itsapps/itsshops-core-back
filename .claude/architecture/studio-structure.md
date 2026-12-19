@@ -76,7 +76,15 @@ structure: [
   list offers): Sanity opens a new document in the **first** list in the desk that takes its
   template — without it, "+" in the custom list (template `page-event`) opens the new page under
   the filtered list, where the filter hides it. Edit intents (opening a document via a link) still
-  land in the first list of the type.
+  land in the first list of the type. Core gives such a list an explicit `canHandleIntent` (edits
+  of the type, creates of its `templates`) and `apiVersion`.
+- **Pitfall — intents in custom lists:** Sanity opens a new or linked document in the first pane
+  (breadth first) whose `canHandleIntent` takes it. An `S.documentList()` with its own filter, or a
+  `documentTypeList` after `.filter()`, has only Sanity's shallow fallback, which works on the
+  desk's **first two levels** only (root + one). Deeper (e.g. Website → a custom list) no pane takes
+  the intent and the document opens in the fallback editor (root pane + editor). Give such a list
+  its own `.canHandleIntent((intent, params) => …)`, e.g. `intent === 'create' &&
+  params.template === '<id>'`.
 - **Extend** → add items/groups/custom panes with new ids.
 - **Filtered list that creates pre-filled documents** → a `custom` item with an
   `S.documentList().filter(…).initialValueTemplates([S.initialValueTemplateItem('<id>')])` and the
