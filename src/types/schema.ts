@@ -133,6 +133,12 @@ export interface ITSStructureItem {
    * `'pageKind != "event"'` when some documents of the type get a list of their own.
    */
   filter?: string
+  /**
+   * `document` items only: ids of the templates the list offers ("+") and creates with. Sanity
+   * opens a new document in the first list that takes its template, so a list that leaves some
+   * documents out (`filter`) should not take the templates of the list that shows them.
+   */
+  templates?: string[]
   // Positioning logic:
   position?: {
     anchor?: 'top' | 'bottom' | string

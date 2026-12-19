@@ -138,19 +138,15 @@ const resolveItem = (
     }
     // document
     default: {
-      if (!item.filter) return S.documentTypeListItem(item.id).title(title).icon(item.icon)
-      // documentTypeList keeps the type's orderings, menu and templates; only the filter changes.
-      return S.listItem()
-        .id(item.id)
-        .title(title)
-        .icon(item.icon)
-        .schemaType(item.id)
-        .child(
-          S.documentTypeList(item.id)
-            .title(title)
-            .filter(`_type == $type && (${item.filter})`)
-            .params({ type: item.id }),
-        )
+      if (!item.filter && !item.templates) {
+        return S.documentTypeListItem(item.id).title(title).icon(item.icon)
+      }
+      // documentTypeList keeps the type's orderings and menu; only filter/templates change.
+      let list = S.documentTypeList(item.id).title(title)
+      if (item.filter) list = list.filter(`_type == $type && (${item.filter})`).params({ type: item.id })
+      // Last: every later builder call re-infers the templates from the type (Sanity).
+      if (item.templates) list = list.initialValueTemplates(item.templates.map((id) => S.initialValueTemplateItem(id)))
+      return S.listItem().id(item.id).title(title).icon(item.icon).schemaType(item.id).child(list)
     }
   }
 }

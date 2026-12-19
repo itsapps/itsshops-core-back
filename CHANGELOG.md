@@ -10,8 +10,9 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
   appended to core's, title from the `schema` translations (`templates.<id>`). For a filtered desk
   list whose "+" creates a document with the filter field preset (e.g. a page kind).
 - **Filtered type lists:** a `document` item in `structure` takes an optional `filter` (GROQ
-  condition, ANDed with the type), e.g. to leave out documents that have a list of their own.
-- **Upgrading:** nothing to change; without `templates` / `filter` the Studio is unchanged.
+  condition, ANDed with the type), e.g. to leave out documents that have a list of their own, and
+  optional `templates` (the template ids its "+" offers and that open there).
+- **Upgrading:** nothing to change; without these options the Studio is unchanged.
 
 ## 8.4.0
 

@@ -24,7 +24,7 @@ Document items are resolved from the feature registry via `fromRegistry(ctx, id)
 
 ## Item types (`ITSStructureItem`)
 
-`group` (has `children`), `document` (optional `filter`: extra GROQ condition), `singleton` (edits a fixed id), `divider`, `custom`
+`group` (has `children`), `document` (optional `filter`: extra GROQ condition; `templates`: template ids the list offers), `singleton` (edits a fixed id), `divider`, `custom`
 (`component: (S, context, ctx) => ListItem`). Every item may carry:
 - `feature` — hidden unless that feature key is enabled
 - `hidden` — hidden outside dev
@@ -72,7 +72,11 @@ structure: [
 - **Filter a type's list** → `{ id, filter: '<GROQ condition>' }` on a `document` item (ANDed with
   `_type == $type`; the list keeps the type's orderings, menu and templates). E.g. pages minus the
   ones a custom list shows: `{ id: 'website', children: [{ type: 'document', id: 'page', filter:
-  'coalesce(pageKind, "standard") != "event"' }] }`.
+  'coalesce(pageKind, "standard") != "event"' }] }`. Add `templates: ['page']` (template ids the
+  list offers): Sanity opens a new document in the **first** list in the desk that takes its
+  template — without it, "+" in the custom list (template `page-event`) opens the new page under
+  the filtered list, where the filter hides it. Edit intents (opening a document via a link) still
+  land in the first list of the type.
 - **Extend** → add items/groups/custom panes with new ids.
 - **Filtered list that creates pre-filled documents** → a `custom` item with an
   `S.documentList().filter(…).initialValueTemplates([S.initialValueTemplateItem('<id>')])` and the
