@@ -73,6 +73,9 @@ structure: [
 - **Filtered list that creates pre-filled documents** → a `custom` item with an
   `S.documentList().filter(…).initialValueTemplates([S.initialValueTemplateItem('<id>')])` and the
   template in `config.templates` ([schema-authoring.md](schema-authoring.md) → "Initial-value templates").
+  Call `.initialValueTemplates(…)` **last** in the chain: Sanity's `DocumentListBuilder.clone()`
+  re-infers the templates from the type on every later call (`.defaultOrdering()`, …), so the
+  list would offer all of the type's templates again.
 
 ## Document views (`createDefaultDocumentNode`)
 
