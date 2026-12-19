@@ -119,7 +119,8 @@ src/
 ## Config: `ItsshopsConfig`
 
 Customer backends extend core via `ItsshopsConfig`: `documents[]`, `objects[]`, `schemaExtensions`,
-`structure[]`, `i18n`, plus `features` and `schemaSettings` (e.g. `productKinds`). `mapConfig` turns
+`structure[]`, `templates[]` (extra initial-value templates), `i18n`, plus `features` and
+`schemaSettings` (e.g. `productKinds`). `mapConfig` turns
 it into the internal `CoreBackConfig`. Field list lives in `src/types/` (`config`, `registry`,
 `schema`).
 

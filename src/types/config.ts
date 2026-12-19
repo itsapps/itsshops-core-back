@@ -1,4 +1,4 @@
-import type { DocumentActionComponent, DocumentActionsContext } from 'sanity'
+import type { DocumentActionComponent, DocumentActionsContext, Template } from 'sanity'
 import { ComponentType } from 'react'
 
 import { Country } from './constants'
@@ -180,7 +180,16 @@ export interface ItsshopsConfig {
   structure?: ITSStructureItem[]
   /** Customer hook to add/wrap document actions (e.g. withGeneratedZips). Runs after core's own resolver. */
   documentActions?: DocumentActionResolver
+  /**
+   * Extra initial-value templates, appended to core's (e.g. a page with a preset field for a
+   * filtered desk list: `S.initialValueTemplateItem(id)`). The title comes from the `schema`
+   * translations, key `templates.<id>` (falls back to the schema type's title).
+   */
+  templates?: ITSTemplate[]
 }
+
+/** A customer initial-value template; `title` is translated, see `ItsshopsConfig.templates`. */
+export type ITSTemplate = Omit<Template, 'title'>
 
 /** Transforms the resolved document actions for a document. */
 export type DocumentActionResolver = (
@@ -208,4 +217,5 @@ export interface CoreBackConfig {
   objects: ITSSchemaDefinition[]
   structure: ITSStructureItem[]
   documentActions?: DocumentActionResolver
+  templates: ITSTemplate[]
 }

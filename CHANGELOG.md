@@ -4,6 +4,13 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## Unreleased
+
+- **Customer templates:** new optional `templates` in `ItsshopsConfig` — initial-value templates
+  appended to core's, title from the `schema` translations (`templates.<id>`). For a filtered desk
+  list whose "+" creates a document with the filter field preset (e.g. a page kind).
+- **Upgrading:** nothing to change; without `templates` the Studio is unchanged.
+
 ## 8.4.0
 
 Pair with core-front 7.5.0 (same VinoFact API date; it reads the new product `slug`).

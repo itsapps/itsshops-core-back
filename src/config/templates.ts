@@ -60,10 +60,20 @@ export function templateResolver(prev: Template[], ctx: ITSContext): Template[] 
   })
 
   const allowedDocIds = allowedDocs.map((doc) => doc.name)
+  // Customer templates: only for creatable types; title from `schema` → `templates.<id>`.
+  const customerTemplates: Template[] = ctx.config.templates
+    .filter((template) => allowedDocIds.includes(template.schemaType))
+    .map((template) => ({
+      ...template,
+      title:
+        ctx.t.strict(`templates.${template.id}`) ||
+        ctx.t.default(`${template.schemaType}.title`, template.id),
+    }))
   const t = [
     ...prev.filter((template) => allowedDocIds.includes(template.schemaType)),
     // ...prev.filter((template) => true),
     ...templates,
+    ...customerTemplates,
   ]
   return t
 }

@@ -136,6 +136,7 @@ export const mapConfig = (config: ItsshopsConfig): CoreBackConfig => {
     objects: ignoreExtensions ? [] : config.objects || [],
     structure: ignoreExtensions ? [] : config.structure || [],
     documentActions: ignoreExtensions ? undefined : config.documentActions,
+    templates: ignoreExtensions ? [] : config.templates || [],
   }
 }
 

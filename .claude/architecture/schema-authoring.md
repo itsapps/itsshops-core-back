@@ -128,6 +128,14 @@ instead of re-deriving the same field clusters:
   default (e.g. name a boolean `hideX` when X shows by default) over relying on `initialValue`.
 - **Add a whole new document/object** → `config.documents` / `config.objects` (each an
   `ITSDocumentDefinition`/`ITSObjectDefinition` using the same `build(ctx)` + `f`/`builders` API).
+- **Initial-value templates** → `config.templates` (`ITSTemplate[]` = Sanity's `Template` without
+  `title`), appended to core's in `templateResolver` (`src/config/templates.ts`). Title from the
+  `schema` translations, key `templates.<id>`, else the type's `<schemaType>.title`. Only for
+  creatable types (not singletons, not `allowCreate: false` outside dev). Typical use: a filtered
+  desk list whose "+" presets the filter field, e.g.
+  `{ id: 'page-event', schemaType: 'page', value: { pageKind: 'event' } }` +
+  `.initialValueTemplates([S.initialValueTemplateItem('page-event')])`. The template also shows in
+  the global "Create" menu and on the type's own list.
 - Gate anything custom with a `feature` tag rather than branching, so it follows the registry.
 - Allowed reference targets are capped by `schemaSettings.links.allowedReferences` /
   `menus.allowedReferences`.

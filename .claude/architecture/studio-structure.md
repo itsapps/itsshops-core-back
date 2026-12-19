@@ -70,6 +70,9 @@ structure: [
 - **Hide** → `{ id, hidden: true }` (visible in dev), or disable its feature.
 - **Change icon** → `{ id, icon }`, or `schemaExtensions[id].icon` for the document itself.
 - **Extend** → add items/groups/custom panes with new ids.
+- **Filtered list that creates pre-filled documents** → a `custom` item with an
+  `S.documentList().filter(…).initialValueTemplates([S.initialValueTemplateItem('<id>')])` and the
+  template in `config.templates` ([schema-authoring.md](schema-authoring.md) → "Initial-value templates").
 
 ## Document views (`createDefaultDocumentNode`)
 
