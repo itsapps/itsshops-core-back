@@ -21,7 +21,7 @@ Pair with core-front's consent banner (same release).
   enthält Werbe-Tags": the banner also asks for marketing), `gtmAuth` + `gtmPreview` (GTM
   environment for staging datasets; both or neither). Hidden until `gtmId` is set.
 - **Upgrading:** nothing for shops without GTM (the unused `gtmId` field disappears from the
-  Studio; none of the checked datasets had a value, 2026-12-21); without the new `templates` /
+  Studio; no dataset had a value, 2026-12-21); without the new `templates` /
   `filter` options the Studio is unchanged. For the consent banner: `features.analytics: true`
   here and in core-front.
 
