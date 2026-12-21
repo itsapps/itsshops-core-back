@@ -1481,11 +1481,31 @@ export default {
     groups: {
       page: 'General',
     },
+    fields: {
+      noindex: {
+        title: 'Hide from search engines and AI listings',
+        description:
+          "The page stays reachable by its link but isn't listed by search engines, in the sitemap or in llms.txt. Not access protection: nothing secret on such pages.",
+      },
+    },
+    preview: {
+      hidden: 'Hidden',
+    },
   },
   post: {
     title: 'Post',
     groups: {
       post: 'General',
+    },
+    fields: {
+      noindex: {
+        title: 'Hide from search engines and AI listings',
+        description:
+          "The post stays reachable by its link but isn't listed by search engines, in the sitemap or in llms.txt. Not access protection: nothing secret in such posts.",
+      },
+    },
+    preview: {
+      hidden: 'Hidden',
     },
   },
   blog: {

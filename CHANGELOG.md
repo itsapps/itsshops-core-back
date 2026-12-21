@@ -20,6 +20,10 @@ Pair with core-front's consent banner (same release).
 - **Settings → Statistiken:** `gtmId` now validated (`GTM-…`); new `gtmMarketing` ("Container
   enthält Werbe-Tags": the banner also asks for marketing), `gtmAuth` + `gtmPreview` (GTM
   environment for staging datasets; both or neither). Hidden until `gtmId` is set.
+- **Hidden pages:** new `noindex` switch on `page` and `post` (group SEO, "Nicht in Suchmaschinen
+  und KI-Verzeichnissen", default off; not on products/categories). core-front then sets robots
+  noindex and leaves the page out of the sitemap and `llms.txt`; the list preview shows
+  "· Versteckt". Nothing to upgrade: the field defaults to off.
 - **Upgrading:** nothing for shops without GTM (the unused `gtmId` field disappears from the
   Studio; no dataset had a value, 2026-12-21); without the new `templates` /
   `filter` options the Studio is unchanged. For the consent banner: `features.analytics: true`
