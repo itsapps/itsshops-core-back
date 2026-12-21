@@ -8,10 +8,15 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
 
 Pair with core-front's consent banner (same release).
 
+- **New feature flag `analytics`** (default off; set the same flag in core-front). Only with it
+  the settings group "Statistiken" (GTM fields) exists — until now `gtmId` was always shown and
+  did nothing.
 - **Settings → Statistiken:** `gtmId` now validated (`GTM-…`); new `gtmMarketing` ("Container
   enthält Werbe-Tags": the banner also asks for marketing), `gtmAuth` + `gtmPreview` (GTM
   environment for staging datasets; both or neither). Hidden until `gtmId` is set.
-- **Upgrading:** nothing; a `gtmId` that doesn't match `GTM-…` now shows an error.
+- **Upgrading:** nothing for shops without GTM (the unused `gtmId` field disappears from the
+  Studio; none of the checked datasets had a value, 2026-12-21). For the consent banner: `features.analytics:
+  true` here and in core-front.
 
 ## 8.4.0
 

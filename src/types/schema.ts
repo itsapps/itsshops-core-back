@@ -48,6 +48,7 @@ export type ITSFeatureKey =
   | 'blog'
   | 'users'
   | 'newsletter'
+  | 'analytics'
 
 interface ITSBaseDefinition {
   name: string

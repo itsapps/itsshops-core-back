@@ -132,7 +132,7 @@ time from `ctx.featureRegistry`), so webpage-only customers aren't blocked:
   5.1.0, so coupon shops had it unset); `initialValue: 'beforeDiscount'`. How core-front applies it: core-front
   `commerce-and-netlify.md` → "Free shipping".
 
-**Analytics fields (settings, group `analytics`; core-front reads them):** `gtmId` (pattern
+**Analytics fields (settings, group `analytics`, only with the `analytics` feature; core-front reads them only with its `features.analytics` too):** `gtmId` (pattern
 `GTM-…`; set = cookie banner + GTM after consent, GA4 assumed), `gtmMarketing` (container has ad
 tags → the banner asks for marketing too), `gtmAuth` + `gtmPreview` (a GTM environment, both or
 neither; fill only in a staging/development dataset). The last three are hidden while `gtmId` is

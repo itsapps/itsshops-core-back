@@ -48,6 +48,7 @@ export const createFeatureRegistry = (config: CoreBackConfig): ITSFeatureRegistr
     blog: !!config.features.blog,
     users: !!config.features.users,
     newsletter: !!config.features.newsletter,
+    analytics: !!config.features.analytics,
   }
 
   // Derived: the `discount` document and its objects exist when either trigger is offered.

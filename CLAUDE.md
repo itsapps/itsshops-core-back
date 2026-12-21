@@ -146,9 +146,11 @@ optional `.feature` tag and are filtered out when their feature is disabled.
 shop, shop.checkout, shop.manufacturer, shop.stock, shop.category, shop.category.subcategories,
 shop.vinofact, shop.vouchers, shop.coupons, shop.automaticDiscounts, shop.discounts, shop.invoices,
 shop.productKind.{wine,physical,digital,bundle}, shop.productKind.options  (physical|digital),
-blog, users, newsletter
+blog, users, newsletter, analytics
 ```
 
+`analytics` (default off; same flag in core-front) shows the settings group "Statistiken" (GTM
+fields); without it the group isn't in the schema.
 `shop.productKind.*` is driven by `schemaSettings.productKinds`; `options` is on when physical or
 digital is enabled. `shop.checkout` defaults to **on** (`features.shop.checkout: false` to turn off, as in
 the frontend); off hides the checkout-only `shopSettings` groups (billing, orders, shipping,
