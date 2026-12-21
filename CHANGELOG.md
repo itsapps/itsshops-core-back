@@ -4,9 +4,9 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
-## Unreleased
+## 8.5.0
 
-Pair with core-front's consent banner (same release).
+Pair with core-front 7.6.0 (consent banner, hidden pages).
 
 - **Customer templates:** new optional `templates` in `ItsshopsConfig` — initial-value templates
   appended to core's, title from the `schema` translations (`templates.<id>`). For a filtered desk
