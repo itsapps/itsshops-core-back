@@ -4,6 +4,15 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## Unreleased (feature/consent-gtm)
+
+Pair with core-front's consent banner (same release).
+
+- **Settings → Statistiken:** `gtmId` now validated (`GTM-…`); new `gtmMarketing` ("Container
+  enthält Werbe-Tags": the banner also asks for marketing), `gtmAuth` + `gtmPreview` (GTM
+  environment for staging datasets; both or neither). Hidden until `gtmId` is set.
+- **Upgrading:** nothing; a `gtmId` that doesn't match `GTM-…` now shows an error.
+
 ## 8.4.0
 
 Pair with core-front 7.5.0 (same VinoFact API date; it reads the new product `slug`).

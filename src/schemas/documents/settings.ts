@@ -71,7 +71,30 @@ export const settings: ITSDocumentDefinition = {
       {
         name: 'analytics',
         icon: SearchIcon,
-        fields: [f('gtmId', 'string')],
+        fields: [
+          f('gtmId', 'string', {
+            validation: (rule) =>
+              rule.regex(/^GTM-[A-Z0-9]+$/, { name: 'GTM-ID' }).error(),
+          }),
+          // Shows the marketing category in the consent banner; GA4 (statistics) is assumed.
+          f('gtmMarketing', 'boolean', {
+            initialValue: false,
+            hidden: ({ document }) => !document?.gtmId,
+          }),
+          // GTM environment (e.g. "Staging"): only in the staging/development dataset.
+          f('gtmAuth', 'string', {
+            hidden: ({ document }) => !document?.gtmId,
+            validation: (rule) =>
+              rule.custom((value, context) => {
+                const preview = (context.document as { gtmPreview?: string } | undefined)?.gtmPreview
+                return !!value === !!preview || ctx.t.default('validation.gtmEnvironmentPair')
+              }),
+          }),
+          f('gtmPreview', 'string', {
+            hidden: ({ document }) => !document?.gtmId,
+            validation: (rule) => rule.regex(/^env-\d+$/, { name: 'env-N' }),
+          }),
+        ],
       },
       {
         name: 'company',
