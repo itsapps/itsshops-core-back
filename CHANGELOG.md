@@ -6,13 +6,24 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
 
 ## Unreleased
 
+Pair with core-front's consent banner (same release).
+
 - **Customer templates:** new optional `templates` in `ItsshopsConfig` — initial-value templates
   appended to core's, title from the `schema` translations (`templates.<id>`). For a filtered desk
   list whose "+" creates a document with the filter field preset (e.g. a page kind).
 - **Filtered type lists:** a `document` item in `structure` takes an optional `filter` (GROQ
   condition, ANDed with the type), e.g. to leave out documents that have a list of their own, and
   optional `templates` (the template ids its "+" offers and that open there).
-- **Upgrading:** nothing to change; without these options the Studio is unchanged.
+- **New feature flag `analytics`** (default off; set the same flag in core-front). Only with it
+  the settings group "Statistiken" (GTM fields) exists — until now `gtmId` was always shown and
+  did nothing.
+- **Settings → Statistiken:** `gtmId` now validated (`GTM-…`); new `gtmMarketing` ("Container
+  enthält Werbe-Tags": the banner also asks for marketing), `gtmAuth` + `gtmPreview` (GTM
+  environment for staging datasets; both or neither). Hidden until `gtmId` is set.
+- **Upgrading:** nothing for shops without GTM (the unused `gtmId` field disappears from the
+  Studio; none of the checked datasets had a value, 2026-12-21); without the new `templates` /
+  `filter` options the Studio is unchanged. For the consent banner: `features.analytics: true`
+  here and in core-front.
 
 ## 8.4.0
 

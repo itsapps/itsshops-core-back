@@ -318,6 +318,7 @@ export default {
     oneFieldMustExist: 'Mindestens eines erforderlich',
     requiredField: 'Erforderlich',
     recommendedField: 'Empfohlen',
+    gtmEnvironmentPair: 'gtm_auth und gtm_preview gehören zusammen: beide ausfüllen oder beide leer lassen',
     companyDetailsRecommended:
       'Empfohlen – wird für Rechnungen und rechtliche Angaben in E-Mails verwendet',
     countryCodeNoDuplicates: 'Für {{countryCode}} gibt es bereits eine Konfiguration.',
@@ -1711,7 +1712,19 @@ export default {
       },
       gtmId: {
         title: 'Google Tag Manager (GTM)',
-        description: 'Um GTM zu aktivieren, gib deine Container-ID ein',
+        description: 'Container-ID (GTM-…). Der Tag Manager lädt erst nach der Einwilligung der Besucher (Cookie-Banner). Google Analytics 4 im Container wird vorausgesetzt.',
+      },
+      gtmMarketing: {
+        title: 'Container enthält Werbe-Tags',
+        description: 'Einschalten, wenn der Container Werbe-Tags enthält (z. B. Google Ads, Meta, OpenAI). Dann fragt der Cookie-Banner auch nach Marketing. Diese Tags brauchen im Container die Einwilligungsprüfung „ad_storage“.',
+      },
+      gtmAuth: {
+        title: 'GTM-Umgebung: gtm_auth',
+        description: 'Nur im Staging-Datensatz: lädt eine Container-Umgebung (z. B. „Staging“) statt der Live-Version. Wert aus dem Umgebungs-Snippet in GTM (Admin → Umgebungen). Zusammen mit gtm_preview ausfüllen.',
+      },
+      gtmPreview: {
+        title: 'GTM-Umgebung: gtm_preview',
+        description: 'Nur im Staging-Datensatz, z. B. „env-3“. Zusammen mit gtm_auth ausfüllen.',
       },
       company: {
         title: 'Firma',

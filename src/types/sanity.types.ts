@@ -323,6 +323,9 @@ export type Settings = {
   senderEmail?: string
   shopNotificationEmail?: string
   gtmId?: string
+  gtmMarketing?: boolean
+  gtmAuth?: string
+  gtmPreview?: string
   company?: Company
 }
 

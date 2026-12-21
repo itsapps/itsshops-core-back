@@ -316,6 +316,7 @@ export default {
     oneFieldMustExist: 'At least one is required',
     requiredField: 'Required',
     recommendedField: 'Recommended',
+    gtmEnvironmentPair: 'gtm_auth and gtm_preview go together: fill in both or leave both empty',
     companyDetailsRecommended: 'Recommended – used on invoices and in the legal details of emails',
     countryCodeNoDuplicates: 'A configuration for {{countryCode}} already exists.',
     duplicateVolume: 'Each volume may only appear once.',
@@ -1693,7 +1694,19 @@ export default {
       },
       gtmId: {
         title: 'Google Tag Manager (GTM)',
-        description: 'To enable GTM, enter your container ID',
+        description: 'Container ID (GTM-…). The Tag Manager loads only after the visitor consents (cookie banner). Google Analytics 4 in the container is assumed.',
+      },
+      gtmMarketing: {
+        title: 'Container has advertising tags',
+        description: 'Turn on if the container holds advertising tags (e.g. Google Ads, Meta, OpenAI). The cookie banner then also asks for marketing. These tags need the "ad_storage" consent check in the container.',
+      },
+      gtmAuth: {
+        title: 'GTM environment: gtm_auth',
+        description: 'Staging dataset only: loads a container environment (e.g. "Staging") instead of the live version. Value from the environment snippet in GTM (Admin → Environments). Fill in together with gtm_preview.',
+      },
+      gtmPreview: {
+        title: 'GTM environment: gtm_preview',
+        description: 'Staging dataset only, e.g. "env-3". Fill in together with gtm_auth.',
       },
       company: {
         title: 'Company',

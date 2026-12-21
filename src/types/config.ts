@@ -76,6 +76,9 @@ export interface FeatureConfig {
   blog?: boolean
   users?: boolean
   newsletter?: boolean
+  /** Consent banner + GTM after consent (core-front `features.analytics`): shows the settings
+   *  group "Statistiken" (`gtmId`, `gtmMarketing`, GTM environment). Set it in both stacks. */
+  analytics?: boolean
 }
 
 export interface ITSFeatureConfig {
@@ -94,6 +97,7 @@ export interface ITSFeatureConfig {
   blog: boolean
   users: boolean
   newsletter: boolean
+  analytics?: boolean
 }
 
 export interface I18nConfig {
