@@ -1494,6 +1494,16 @@ export default {
     groups: {
       page: 'Allgemeines',
     },
+    fields: {
+      noindex: {
+        title: 'Nicht in Suchmaschinen und KI-Verzeichnissen',
+        description:
+          'Die Seite bleibt über ihren Link erreichbar, erscheint aber nicht in Suchmaschinen, in der Sitemap und in llms.txt. Kein Zugriffsschutz: nichts Geheimes auf solche Seiten.',
+      },
+    },
+    preview: {
+      hidden: 'Versteckt',
+    },
   },
   post: {
     title: 'Post',
@@ -1504,6 +1514,14 @@ export default {
       publishedAt: {
         title: 'Veröffentlichungsdatum',
       },
+      noindex: {
+        title: 'Nicht in Suchmaschinen und KI-Verzeichnissen',
+        description:
+          'Der Post bleibt über seinen Link erreichbar, erscheint aber nicht in Suchmaschinen, in der Sitemap und in llms.txt. Kein Zugriffsschutz: nichts Geheimes in solche Posts.',
+      },
+    },
+    preview: {
+      hidden: 'Versteckt',
     },
   },
   blog: {

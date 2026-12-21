@@ -48,6 +48,13 @@ desc` — the parentheses are required) so "N.V." doesn't come before the years 
 instead of the title; core-front's `generateVariantSlug` appends volume/vintage/options, and a
 variant's own title still wins. For same-named products (they'd otherwise get `-2`).
 
+**Hidden pages (`page.noindex`, `post.noindex`):** boolean, initial off, group `seo`, right after
+`seo` — "Nicht in Suchmaschinen und KI-Verzeichnissen". Not on the shared `seo` object (products,
+variants, categories and the blog singleton would get it too) and not per locale. core-front
+renders robots `noindex,nofollow` (share tags kept, no canonical/hreflang/JSON-LD) and leaves the
+document out of the sitemap and `llms.txt`. Not access protection (the help text says so). The list
+preview subtitle ends in "· Versteckt" (`page.preview.hidden` / `post.preview.hidden`).
+
 **Product Studio-only fields:** `product.cmsTitle` (internal name: list preview title + search,
 never projected by core-front). `product` has explicit `orderings` (title / internal name via
 `title[0].value` — the sort path can't filter by `language`).
