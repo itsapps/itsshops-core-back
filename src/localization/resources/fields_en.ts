@@ -341,6 +341,8 @@ export default {
       requiredAll: 'Required in all languages.',
       atLeastOne: 'Required in at least one language.',
       recommendedAtLeastOne: 'Recommended in at least one language.',
+      // Appended by `builders.priceField`
+      priceCents: 'Stored in cents, shown here in euros (€120 = 12000).',
     },
   },
 
@@ -1793,7 +1795,7 @@ export default {
       value: {
         title: 'Value',
         description:
-          'Percent: 1–100. Fixed: amount in euros — per unit for "Items", once for "Order".',
+          'Percent: 1–100. Fixed: entered in euros, stored in cents (€5 = 500) — per unit for "Items", once for "Order".',
       },
       appliesTo: {
         title: 'Products',
