@@ -149,7 +149,8 @@ field description (`src/utils/validationHints.ts`, keys `validation.hints.*`), e
 Suchmaschinen und Browser. Empfohlen: max. 45 Zeichen." `requiredDefault` names the default
 locale's language in the Studio language (`Intl.DisplayNames`: "Pflicht in Deutsch" / "Required in
 German") — also in its error message. No opt-out. Plain (non-i18n) fields get no hint: their
-built-in rules are in the manifest. The Content Agent sees a change only after the customer's
+built-in rules are in the manifest (not all: `integer()` is missing, seen 2026-12-22). Exception: `builders.priceField` appends `validation.hints.priceCents`
+(stored in cents). The Content Agent sees a change only after the customer's
 schema is registered again (deployed Studio opened once; self-hosted `npx sanity deploy --external`).
 
 ### Reading values back (`src/localization/localizers.ts`)

@@ -344,6 +344,8 @@ export default {
       requiredAll: 'Pflicht in allen Sprachen.',
       atLeastOne: 'Pflicht in mindestens einer Sprache.',
       recommendedAtLeastOne: 'Empfohlen in mindestens einer Sprache.',
+      // Appended by `builders.priceField`
+      priceCents: 'In Cent gespeichert, hier in Euro (120 € = 12000).',
     },
   },
 
@@ -1810,7 +1812,7 @@ export default {
       value: {
         title: 'Wert',
         description:
-          'Prozent: 1–100. Fixer Betrag: in Euro — bei „Artikel“ pro Stück, bei „Bestellung“ einmal.',
+          'Prozent: 1–100. Fixer Betrag: Eingabe in Euro, gespeichert in Cent (5 € = 500) — bei „Artikel“ pro Stück, bei „Bestellung“ einmal.',
       },
       appliesTo: {
         title: 'Produkte',

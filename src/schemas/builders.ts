@@ -1,6 +1,7 @@
 import { WineIcon, FilterIcon, ProductVariantIcon } from '../assets/icons'
 import { PriceInput } from '../components/PriceInput'
 import { CoreFactory, ITSBuilders, ITSContext } from '../types'
+import { appendHint } from '../utils/validationHints'
 import { enabledSystemPages } from './systemPages'
 
 export const createBuilders = (factory: CoreFactory, ctx: ITSContext): ITSBuilders => {
@@ -255,7 +256,7 @@ export const createBuilders = (factory: CoreFactory, ctx: ITSContext): ITSBuilde
       const field = f(name || 'price', 'number', {
         ...rest,
         validation: (Rule) => {
-          const base = Rule.positive()
+          const base = Rule.positive().integer()
           const custom = validation ? validation(Rule) : []
           return [base, ...(Array.isArray(custom) ? custom : [custom])].filter(Boolean)
         },
@@ -263,7 +264,15 @@ export const createBuilders = (factory: CoreFactory, ctx: ITSContext): ITSBuilde
           input: PriceInput,
         },
       })
-      return field
+      // Sanity's AI tools see the plain number, not the euro input — without the hint they'd write
+      // 120 for €120.
+      return {
+        ...field,
+        description: appendHint(
+          field.description as string | undefined,
+          ctx.t.default('validation.hints.priceCents'),
+        ),
+      }
     },
 
     // Only a marker in `options`; the plugin-level field component `InheritanceField` renders

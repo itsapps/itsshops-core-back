@@ -4,6 +4,19 @@ Versions are git tags (no `v` prefix); customers pin them in `package.json`
 (`github:itsapps/itsshops-core-back#<tag>`). **Upgrading** lists what a customer must change.
 Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Releasing a customer to production".
 
+## Unreleased
+
+- **Price fields say that they store cents:** every field built with `builders.priceField` ends its
+  description with "In Cent gespeichert, hier in Euro (120 € = 12000)." / "Stored in cents, shown here
+  in euros (€120 = 12000).", and the fixed amount of a discount says the same. Sanity's AI tools
+  (Content Agent, MCP) see only the description and built-in rules, not the euro input, and could
+  write `120` for €120. Editors type euros as before, stored values don't change.
+- **Price fields accept whole cents only** (`integer()`). The Studio's input always stored whole
+  cents; only a value written by a script or an AI could be fractional.
+- **Upgrading:** check the production dataset for fractional prices first — such a document can't be
+  published until the price is fixed. The Content Agent sees the new texts once the schema is
+  registered again (deployed Studio opened once; self-hosted `npx sanity deploy --external`).
+
 ## 8.5.0
 
 Pair with core-front 7.6.0 (consent banner, hidden pages).
