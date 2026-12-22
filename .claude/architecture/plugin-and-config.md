@@ -44,7 +44,8 @@
      - `plugins: [itsshopsPlugin(context)]`
 
 So **one studio workspace per UI locale**, each a full instance of the plugin with its own
-translators and localizer.
+translators and localizer. Each also deploys its own schema copy, so MCP and CLI calls need the
+workspace name (`de`); why it stays this way: `decisions/one-workspace-per-ui-language.md`.
 
 ## ITSContext
 

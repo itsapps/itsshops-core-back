@@ -38,3 +38,5 @@ that future-you would otherwise re-litigate.
 - [studio-update-notice-by-bundle-hash.md](studio-update-notice-by-bundle-hash.md) — the update
   toast compares the content-hashed entry bundle with the live `index.html` (no build id /
   `version.json`); the environment banner comes from `SANITY_STUDIO_ENV`, not the dataset.
+- [one-workspace-per-ui-language.md](one-workspace-per-ui-language.md) — one workspace (and schema copy)
+  per UI language stays; MCP/CLI calls name the workspace; when to revisit (Sanity: one schema per dataset).
