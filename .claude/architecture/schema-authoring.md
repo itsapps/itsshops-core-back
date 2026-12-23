@@ -75,6 +75,10 @@ Schema/document title & description also auto-resolve from the `schema` namespac
   `options.list` gets each option's missing `title` filled from `fields.<name>.options.<value>`
   (resolved under the document's namespace first). Without titles Sanity treats `{ value }` entries
   as invalid object items. Long option labels: keep the default list layout, not `layout: 'grid'`.
+- **Counting array items in a preview:** `.length` in `prepare` is `undefined` as soon as `select` also
+  has a path inside the same array (`images: 'images', image: 'images.0'`): Sanity then passes a plain
+  object with the indexes as keys (`observePaths` spreads the value, seen in Sanity 6). Count with
+  `Object.keys(images ?? {}).length`.
 - **Portable-text** — `block` members in an array get styles/decorators/annotations auto-titled.
 - **i18n validation shortcuts** via `overrides.i18n` (one or an array), backed by
   `src/utils/validation.ts` (`i18nValidators`):
