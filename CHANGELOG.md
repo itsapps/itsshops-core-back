@@ -6,6 +6,10 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
 
 ## Unreleased
 
+- **No i18next ad in the Studio console:** the "made possible by Locize" notice is switched off
+  (`showSupportNotice: false`).
+- **Upgrading:** nothing has to change.
+
 - **Price fields say that they store cents:** every field built with `builders.priceField` ends its
   description with "In Cent gespeichert, hier in Euro (120 € = 12000)." / "Stored in cents, shown here
   in euros (€120 = 12000).", and the fixed amount of a discount says the same. Sanity's AI tools

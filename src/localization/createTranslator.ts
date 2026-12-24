@@ -40,6 +40,7 @@ export const createTranslator = (config: TranslatorConfig): TranslatorFn => {
 
   const instance = i18next.createInstance()
   instance.init({
+    showSupportNotice: false, // no Locize ad in the Studio console
     // saveMissing: config.isDev,
     fallbackLng: config.fallbackLng,
     supportedLngs: config.supportedLngs,
