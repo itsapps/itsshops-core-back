@@ -22,8 +22,8 @@ name and — for the tax-country preview — the flag were read.
 - Both lists: ISO codes + names from `Intl.DisplayNames` (same source as the website); the shop
   list is a fixed set of 52 European codes, the flag is computed (`flagEmoji`). `countries-list`
   dropped.
-- Not changed now: the checkout billing address (could take every country — it only goes on the
-  invoice); parked in handbook `plans/billing-address-all-countries.md` (wineNET question).
+- Not changed then: the checkout billing address (could take every country — it only goes on the
+  invoice). Done since, see "Update (7.0.1)" below.
 
 ## Consequences
 
