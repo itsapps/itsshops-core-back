@@ -54,6 +54,8 @@ variants, categories and the blog singleton would get it too) and not per locale
 renders robots `noindex,nofollow` (share tags kept, no canonical/hreflang/JSON-LD) and leaves the
 document out of the sitemap and `llms.txt`. Not access protection (the help text says so). The list
 preview subtitle ends in "· Versteckt" (`page.preview.hidden` / `post.preview.hidden`).
+Products and categories have no such switch until a shop needs it: a hidden product would still show
+in categories, search and the cart, so it needs its own concept (owner, 2026-12-21).
 
 **Product Studio-only fields:** `product.cmsTitle` (internal name: list preview title + search,
 never projected by core-front). `product` has explicit `orderings` (title / internal name via
