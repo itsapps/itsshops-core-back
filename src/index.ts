@@ -21,6 +21,7 @@ import { InheritanceField } from './components/inheritance/InheritanceField'
 import { VariantReferenceInputSwitch } from './components/references/VariantReferenceInputSwitch'
 // import { CreateWineProducts } from './components/products/CreateWineProducts'
 import { actionResolver } from './config/actions'
+import { ASSIST_TRANSLATE_MAX_DEPTH } from './config/assist'
 import { createAllCountryOptions } from './config/constants/countries'
 import { BOTTLE_VOLUMES_ML } from './config/constants/volumes'
 import { createFeatureRegistry } from './config/features'
@@ -67,6 +68,7 @@ export const itsshopsPlugin = definePlugin<ITSContext>((context) => {
           field: {
             documentTypes: assistDocTypes,
             languages: context.config.localization.fieldLanguages,
+            maxPathDepth: ASSIST_TRANSLATE_MAX_DEPTH,
           },
         },
       }),

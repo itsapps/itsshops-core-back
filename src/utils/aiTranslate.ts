@@ -43,3 +43,9 @@ export const withTranslateAction = <T extends Record<string, any> | undefined>(
     aiAssist: { translateAction: true, ...options?.aiAssist },
   }
 }
+
+/** Document `options` that switch AI Assist off for the type (`aiAssist: false`). */
+export const withoutAssist = (options?: Record<string, any>): Record<string, any> => ({
+  ...options,
+  aiAssist: { exclude: true },
+})

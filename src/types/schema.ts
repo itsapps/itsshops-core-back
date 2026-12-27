@@ -71,6 +71,11 @@ export interface ITSDocumentDefinition extends ITSBaseDefinition {
   isSingleton?: boolean
   hideInStructure?: boolean
   allowCreate?: boolean
+  /**
+   * Default on. `false` removes the Studio's AI Assist (instructions and translate) from the
+   * document: set it on types with personal data, Assist sends content to an external AI provider.
+   */
+  aiAssist?: boolean
   disallowedActions?: ITSSanityDefinedAction[]
   getInitialValue?: (ctx: ITSContext) => Template
   build: (ctx: FieldContext) => Omit<DocumentDefinition, DefinitionOmits>

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { isAiTranslatable, withTranslateAction } from '../src/utils/aiTranslate'
+import { customer } from '../src/schemas/documents/customer'
+import { newsletterSubscriber } from '../src/schemas/documents/newsletterSubscriber'
+import { isAiTranslatable, withoutAssist, withTranslateAction } from '../src/utils/aiTranslate'
 
 const schemas: Record<string, { type: string }> = {
   standardContent: { type: 'object' },
@@ -62,5 +64,24 @@ describe('withTranslateAction', () => {
     const options = { list: [] }
     expect(withTranslateAction(options, false)).toBe(options)
     expect(withTranslateAction(undefined, false)).toBeUndefined()
+  })
+})
+
+describe('withoutAssist', () => {
+  it('excludes a document without options', () => {
+    expect(withoutAssist(undefined)).toEqual({ aiAssist: { exclude: true } })
+  })
+  it('keeps other options', () => {
+    expect(withoutAssist({ canvasApp: { exclude: true } })).toEqual({
+      canvasApp: { exclude: true },
+      aiAssist: { exclude: true },
+    })
+  })
+})
+
+// The order documents import `.tsx` files, which vitest can't load here.
+describe('documents with personal data', () => {
+  it.each([customer, newsletterSubscriber])('$name has AI Assist off', (definition) => {
+    expect(definition.aiAssist).toBe(false)
   })
 })

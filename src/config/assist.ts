@@ -4,6 +4,12 @@
 
 export const ASSIST_STYLEGUIDE_MAX = 2000
 
+/**
+ * How deep "Translate fields" walks a document, in path segments from its root (Assist's default
+ * is 6). A list inside a module's list needs 8: `modules[k].entries[k].facts[k].label[k]`.
+ */
+export const ASSIST_TRANSLATE_MAX_DEPTH = 10
+
 export const CORE_ASSIST_STYLEGUIDE = [
   'Translation rules:',
   '- Keep URLs, e-mail addresses, phone numbers and proper names (people, places, brands, products) unchanged.',

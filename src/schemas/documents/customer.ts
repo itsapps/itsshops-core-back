@@ -9,6 +9,7 @@ export const customer: ITSDocumentDefinition = {
   icon: CustomerIcon,
   feature: 'users',
   allowCreate: false,
+  aiAssist: false,
   disallowedActions: ['duplicate'],
   build: (ctx) => {
     const { f } = ctx

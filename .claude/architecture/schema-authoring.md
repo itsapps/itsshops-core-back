@@ -19,6 +19,8 @@ export const category: ITSDocumentDefinition = {
   // baseName: 'menuItem',            // types generated from one definition share its labels,
                                       // schemaExtensions key and groups (menu item levels)
   disallowedActions: ['delete'],      // also: allowCreate, isSingleton, hideInStructure
+  // aiAssist: false,                 // no AI Assist: required on documents with personal data
+                                      // (localization.md → "AI translate")
   build: (ctx) => {                   // ctx: FieldContext = ITSContext + { f, factory, builders }
     const { f, builders } = ctx
     return ctx.builders.buildGroupedSchema([

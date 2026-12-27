@@ -129,8 +129,20 @@ proper names. AI Assist translation needs a paid Sanity plan (Growth and up) —
 the button can't run.
 
 It's powered by `@sanity/assist` (configured in `src/index.ts` for the enabled doc types —
-customer documents included — × `fieldLanguages`): it fills the other locales of an
-internationalized-array field from the default-locale value.
+customer documents included, `aiAssist: false` types have no menu — × `fieldLanguages`): it fills
+the other locales of an internationalized-array field from the default-locale value.
+
+**Depth:** "Translate fields" and the button on a single field find fields up to 10 path segments
+below the document root (`ASSIST_TRANSLATE_MAX_DEPTH` in `src/config/assist.ts`; Assist's default is
+6). Every field name and every list item (`[k]`) counts as one: a field in a list inside a module's
+list is `modules[k].entries[k].facts[k].label[k]` = 8. Deeper fields show the button, but it finds
+nothing to translate.
+
+**Off for personal data:** `aiAssist: false` on a document definition removes the whole Assist menu
+(instructions and translate) from that type — Assist sends the content to an external AI provider.
+Set on `customer`, `newsletterSubscriber`, `order`, `orderMeta`, `orderWithdrawal`; a customer sets it
+on its own documents with personal data. It limits the Studio's AI Assist only, not the Content
+Agent, MCP or the API.
 
 **Styleguide** (`src/config/assist.ts`): core's short rules (`CORE_ASSIST_STYLEGUIDE`: keep URLs,
 e-mails, phone numbers and proper names; return text already in the target language unchanged;

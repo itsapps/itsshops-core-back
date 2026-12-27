@@ -12,6 +12,7 @@ export const order: ITSDocumentDefinition = {
   feature: 'shop',
   disallowedActions: ['delete', 'duplicate'],
   allowCreate: false,
+  aiAssist: false,
   build: (ctx) => {
     const { f } = ctx
     const groups = ['order', 'history'].map((name) => ({ name }))

@@ -6,6 +6,15 @@ Releasing: core-front `.claude/workflows/consuming-core-and-deploy.md` → "Rele
 
 ## Unreleased
 
+- **"Translate fields" reaches nested lists:** i18n fields in a list inside a module's list were
+  skipped (Assist's default depth 6); now fields up to 10 path segments deep are translated.
+- **No AI Assist on personal data:** customers, newsletter subscribers, orders and withdrawals no
+  longer show the Assist menu (instructions, translate). New optional `aiAssist: false` on a
+  document definition does the same for a shop's own documents.
+- **`@sanity/assist` 6.3.2** (was 6.1.19): no Studio freeze when translating large documents; fields
+  that are always read-only, hidden or excluded are skipped.
+- **Upgrading:** nothing required; set `aiAssist: false` on own documents with personal data.
+
 - **No i18next ad in the Studio console:** the "made possible by Locize" notice is switched off
   (`showSupportNotice: false`).
 - **Upgrading:** nothing has to change.

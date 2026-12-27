@@ -26,6 +26,7 @@ export const orderWithdrawal: ITSDocumentDefinition = {
   // Created only by the web endpoint or the "Declare withdrawal" order action —
   // never via a blank create form.
   allowCreate: false,
+  aiAssist: false,
   disallowedActions: ['delete', 'duplicate'],
   build: (ctx) => {
     const { f } = ctx

@@ -2,6 +2,7 @@ import { defineType, SchemaTypeDefinition } from 'sanity'
 
 import { FieldContext, ITSContext, ITSSchemaDefinition } from '../types'
 import { createFactory, shapeSchema } from '../utils'
+import { withoutAssist } from '../utils/aiTranslate'
 import { createBuilders } from './builders'
 
 export function buildSchemas(ctx: ITSContext): SchemaTypeDefinition[] {
@@ -72,6 +73,8 @@ function createDefinition(ctx: ITSContext, definition: ITSSchemaDefinition): Sch
       ...(definition.type === 'document' && {
         orderings: ('orderings' in built && built.orderings) || [],
       }),
+      ...(definition.type === 'document' &&
+        definition.aiAssist === false && { options: withoutAssist(built.options) }),
     } as Parameters<typeof defineType>[0])
     return d
   } else if (definition.type === 'array') {

@@ -17,6 +17,7 @@ export const newsletterSubscriber: ITSDocumentDefinition = {
   icon: Icon,
   feature: 'newsletter',
   allowCreate: false,
+  aiAssist: false,
   disallowedActions: ['duplicate'],
   build: (ctx) => {
     const { f } = ctx

@@ -16,8 +16,9 @@
      validates Sanity's preview secret; no share-access links). Flow: core-front
      `commerce-and-netlify.md` → "Draft preview".
    - translation package + i18n bundles (`src/localization/sanityTranslation.ts`)
-   - `assist({ translate: { styleguide, field: { documentTypes: <enabled docs>, languages } } })`
-     — `styleguide` = core rules + `i18n.assistStyleguide` (`src/config/assist.ts`)
+   - `assist({ translate: { styleguide, field: { documentTypes: <enabled docs>, languages, maxPathDepth } } })`
+     — `styleguide` = core rules + `i18n.assistStyleguide`, `maxPathDepth` =
+     `ASSIST_TRANSLATE_MAX_DEPTH` (both `src/config/assist.ts`)
    - `schema.types = buildSchemas(context)`, `schema.templates = templateResolver`
    - `tools = (prev) => …` — renames the `media` tool's title (`media.title`, de "Medien"; the
      plugin has no title option, and Sanity applies child plugins before the parent, so `prev`

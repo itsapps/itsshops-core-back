@@ -9,6 +9,7 @@ export const orderMeta: ITSDocumentDefinition = {
   feature: 'shop',
   disallowedActions: ['delete', 'duplicate'],
   allowCreate: false,
+  aiAssist: false,
   hideInStructure: true,
   build: (ctx) => {
     const shared = buildShared(ctx)
